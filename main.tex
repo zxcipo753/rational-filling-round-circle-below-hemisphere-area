@@ -5,7 +5,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{26,66,103}
 \usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={A Rational Filling of the Round Circle Below the Area of the Hemisphere},
+\hypersetup{pdftitle={Rational Fillings of Round Spheres Below Hemisphere Volume in All Dimensions},
   pdfauthor={Qian Peng and Peiwei Wu}}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
@@ -23,7 +23,12 @@
 \newcommand{\D}{\mathbb D}
 \newcommand{\Hem}{\mathbb S^2_+}
 \newcommand{\Mir}{\mathbf M_{\mathrm{ir}}}
-\newcommand{\Jir}{\mathbf J_{\mathrm{ir}}}
+\newcommand{\Jir}{\sigma_{\mathrm{ir}}}
+\newcommand{\Mb}{\mathbf M_\bullet}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Sus}{\mathcal S}
+\newcommand{\Fill}{\operatorname{FillVol}_{\mathbb Q}^{\bullet}}
+\newcommand{\famil}{\{\mathrm{ir},\mathrm{BH},\mathrm{HT}\}}
 \newcommand{\Pp}{\mathcal P}
 \newcommand{\cR}{\mathcal R}
 \newcommand{\curr}[1]{[\![#1]\!]}
@@ -40,114 +45,161 @@
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 
-\title{A Rational Filling of the Round Circle Below the Area of the Hemisphere}
+\title{Rational Fillings of Round Spheres Below Hemisphere Volume in All Dimensions}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 15, 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-The intrinsic circle of length \(2\pi\) bounds a finite rational Lipschitz
-two-chain of inscribed Riemannian mass strictly less than \(2\pi\).
-This answers a question of Z\"ust about real rectifiable currents.
-In the injective hull of the circle the fillings can agree with the
-hemisphere on a fixed boundary collar and lie within \(O(\eps)\) of it
-while saving at least \(c\eps^2\) in mass. We construct the chains by
-varying the phase of a family of distance profiles on successive annuli.
-An elliptic estimate for the disks needed to change the angular slope
-makes their cost strictly smaller than the gain on the annuli.
-The construction leaves open Gromov's conjecture for Riemannian
-surfaces with one boundary circle.
+For every \(n\ge2\) the intrinsic unit sphere \(\Sph^{n-1}\) bounds
+a finite rational Lipschitz chain of inscribed Riemannian mass strictly
+below the volume of the round hemisphere. The chain can lie arbitrarily
+close to the hemisphere in the injective hull of the sphere. The same
+chain works for Busemann--Hausdorff, Holmes--Thompson, mass\(^*\) and
+Federer--Fleming volume. We first vary the phase of distance profiles
+on annuli. An ellipse estimate makes the disks joining successive
+slopes cost less than the gain on the annuli. Spherical suspension
+then preserves the relative gain in every dimension. For three
+definitions of volume this gives a monotonicity law for the normalized
+rational filling volume. In dimension two we answer two questions
+of Z\"ust, one about real currents and one about polygonal
+calibrations. The multiplicity-one Riemannian surface problem remains
+open.
 \end{abstract}
 
 \section*{Introduction}
 
-Let \(\Gamma\) be the positively oriented unit circle with its shorter-arc
-distance. The round hemisphere \(\Hem\) fills \(\Gamma\) with area
-\(2\pi\), preserving all distances between boundary points. Gromov
-\cite[\S2.2 and pp.~59--60]{G} asked whether every compact orientable
-Riemannian surface inducing this distance on its boundary has area at
-least \(2\pi\). For a disk, identifying antipodal boundary points gives
-the bound by Pu's inequality \cite{Pu}. Ivanov \cite{IvD} established
-filling minimality results for Finsler disks, and Bangert, Croke,
-Ivanov and Katz \cite{BCIK} proved the conjectured inequality in
-genus one.
+Let \(\Gamma=\Sph^1\) have length \(2\pi\), its shorter-arc distance
+and its positive orientation. The round hemisphere \(\Hem\) fills
+\(\Gamma\) with area \(2\pi\), preserving all distances between
+boundary points. Gromov \cite[\S2.2 and pp.~59--60]{G} asked whether
+every compact orientable Riemannian surface inducing this distance on
+its boundary has area at least \(2\pi\). For a disk, identifying
+antipodal boundary points gives the bound by Pu's inequality
+\cite{Pu}. Bangert, Croke, Ivanov and Katz
+\cite[Corollary~1.8]{BCIK} proved the inequality in genus one.
+Recent lower bounds for surface fillings use Fourier coefficients of
+distance functions \cite{CLZ} and finitely many antipodal pairs
+\cite{Tang,Elliott,Pairs}. These estimates leave a gap to \(2\pi\).
 
-A calibration would allow one to dispense with topology altogether.
-Indeed, a Stokes formula and a mass bound on the integrand would give
-the same lower bound on every real chain with the prescribed boundary.
-Z\"ust \cite[Question~1]{Z} asked whether this stronger conclusion holds
-for real rectifiable currents in complete metric spaces. The choice of
-mass is important. Inscribed Riemannian area, introduced by Ivanov
-\cite{Iv}, agrees with Riemannian area and is the largest Finsler area
-in the sense of \cite[Lemma~2.5]{Z}. We write \(\Mir\) for the associated
-mass. Even for this choice the answer is negative.
+A calibration would dispense with topology. Stokes' formula and a
+unit comass bound would give the same lower bound on every real
+chain with the prescribed boundary. Z\"ust \cite[Question~1]{Z}
+asked whether this stronger conclusion holds for real rectifiable
+currents in complete metric spaces, using Ivanov's inscribed
+Riemannian area \cite{Iv}. This is the largest normalized monotone
+Finsler area \cite[Lemma~2.5]{Z}. Burago and Ivanov
+\cite[Theorem~2]{BI} constructed an affine disk \(D\) in a
+four-dimensional normed space and a chain with boundary
+\(N\partial D\) of Holmes--Thompson area less than \(N\) times the
+area of \(D\). Dividing by \(N\) gives a rational competitor.
+Ivanov's minimality theorem for Finsler disks with minimizing
+geodesics \cite{IvD} concerns fillings homeomorphic to a disk.
+For round spheres we obtain a rational improvement even for inscribed
+Riemannian mass, hence for all five masses in every dimension \(n\ge2\).
 
-\begin{mainthm}\label{thm:main}
-There is an isometric embedding \(j:\Gamma\to V=C(\Gamma,\R)\),
-with the uniform norm on \(V\), and a finite rational Lipschitz two-chain
-\(T\) in \(V\) such that
+\paragraph{The comparison hemisphere.}
+Equip each unit sphere with its intrinsic distance \(d(x,y)=
+\arccos\langle x,y\rangle\) and its orientation as the boundary of
+the unit ball. Orient the upper hemisphere
+\(\Sph^n_+=\{(X,Z)\in\Sph^n:Z\ge0\}\) so its boundary has this
+orientation in the \(X\)-coordinates. Put
 \[
-             \partial T=j_\#\curr{\Gamma},
-             \qquad \Mir(T)<2\pi .
+ V_n=C(\Sph^{n-1},\R),\qquad
+ W_n=\operatorname{Vol}_n(\Sph^n_+)
+     =\frac{\pi^{(n+1)/2}}{\Gamma((n+1)/2)} .
 \]
-The support can be required to lie in any prescribed neighborhood
-of the isometric profile hemisphere with boundary \(j(\Gamma)\).
+The uniform norm makes \(V_n\) a Banach space admitting a linear
+isometry into \(\ell^\infty\) by evaluation on a countable dense
+set. Define
+\begin{equation}\label{eq:profiles}
+ \begin{aligned}
+ j_n(x)(y)&=\pi/2-d(x,y)=\arcsin\langle x,y\rangle,\\
+ \Phi_0^{(n)}(X,Z)(y)&=\pi/2-d_{\Sph^n}((X,Z),(y,0))
+                         =\arcsin\langle X,y\rangle .
+ \end{aligned}
+\end{equation}
+The triangle inequality gives the upper Lipschitz bound one.
+For two distinct interior points, extend the great circle through
+them to the equator. Both lie on its upper semicircle, and the
+distance coordinate at either endpoint realizes their distance.
+Continuity gives the isometry on the closed hemisphere. In particular
+the restriction \(j_n\) is isometric. Write
+\[
+ \mathcal H_n=\Phi_0^{(n)}(\Sph^n_+),\quad
+ H_n=(\Phi_0^{(n)})_\#\curr{\Sph^n_+},\quad
+ C_n=(j_n)_\#\curr{\Sph^{n-1}}=\partial H_n .
+\]
+For any of our masses \(\Mb(H_n)=W_n\). We use the directed distance
+\(h(A,B)=\sup_{x\in A}\dist(x,B)\).
+
+\begin{mainthm}[Rational fillings]\label{thm:main}
+There are constants \(C,\eps_0>0\) independent of \(n\) such that
+for every \(n\ge2\) and \(0<\eps<\eps_0\) there is a finite rational
+Lipschitz \(n\)-chain \(T_n\) in \(V_n\) satisfying
+\[
+ \partial T_n=C_n,\qquad h(\spt T_n,\mathcal H_n)\le C\eps,\qquad
+ \frac{\Mb(T_n)}{W_n}\le\frac{\Mir(T_n)}{W_n}
+       \le 1-0.362\,\eps^2<1
+\]
+simultaneously for \(\bullet\in\{\mathrm{ir},\mathrm{BH},
+\mathrm{HT},m^*,\mathrm{FF}\}\), with \(m^*=\mathrm{AK}\).
+In particular the support can be required to lie in the
+\(\delta\)-neighborhood of \(\mathcal H_n\) for any \(\delta>0\).
+The same conclusions hold in \(E(\Sph^{n-1})\) and in \(\ell^\infty\).
 \end{mainthm}
 
-Here and throughout, chains are understood as currents. In particular
-\(T\in\cR_2(V)\) is a finite rational linear combination of Lipschitz
-images of oriented planar domains. Clearing denominators gives an
-integral current with boundary \(N j_\#\curr{\Gamma}\) for some
-\(N\ge 1\). The normalization by \(N\) is essential to the argument.
+Chains are understood as currents, so cancellation precedes the
+calculation of mass. The five densities are specified in
+Section~\ref{sec:profiles}. Rational coefficients are essential to
+the argument. Clearing denominators changes the boundary.
 
-There is a local form of the result. Identify the hemisphere with its
-copy in the injective hull \(E(\Gamma)\) and write \(H_0=\curr{\Hem}\).
-As in \cite[Theorem~1.2]{Z}, put
-\[
-             h(A,B)=\sup_{x\in A}\dist(x,B).
-\]
-For currents with the same boundary as \(H_0\) and agreeing with
-\(H_0\) in a fixed rim collar, Z\"ust proved the lower bound
-\(2\pi-C h(\spt T,\Hem)^\xi\) for each \(1<\xi<2\).
-His proof uses an exact two-form whose comass is stationary on the
-open hemisphere. The following result shows how close such a bound
-can come to a calibration.
+\paragraph{A fixed collar in dimension two.}
+For currents agreeing with the hemisphere on a fixed rim collar
+and having the same boundary, Z\"ust \cite[Theorem~1.2]{Z} proved
+the lower bound \(2\pi-C h(\spt T,\mathcal H_2)^\xi\) for
+\(\Mir(T)\), for each \(1<\xi<2\). His proof uses an exact two-form
+whose comass is stationary on the open hemisphere.
 
-\begin{maincor}\label{cor:local}
-There are \(r_e<1\) and \(c>0\) such that for every sufficiently small
-\(\eps>0\) there is a rational rectifiable current
-\(T_\eps\in\cR_2(E(\Gamma))\) with
+\begin{maincor}[Fixed collar, \(n=2\)]\label{cor:local}
+There is \(r_e<1\) such that for all sufficiently small \(\eps>0\)
+the rational currents \(T_2\in\cR_2(E(\Gamma))\) in
+Theorem~\ref{thm:main} can be chosen with
 \[
-\begin{aligned}
- \partial T_\eps&=\partial H_0,
- & T_\eps\restr A_e&=H_0\restr A_e,\\
- h(\spt T_\eps,\Hem)&=O(\eps),
- & \Mir(T_\eps)&\le 2\pi-c\eps^2 .
-\end{aligned}
+ \partial T_2=\partial H_2,\quad T_2\restr A_e=H_2\restr A_e,\quad
+ h(\spt T_2,\mathcal H_2)=O(\eps),\quad
+ \Mir(T_2)\le 2\pi-\tfrac{\pi}{2}\eps^2 .
 \]
-Here \(A_e=\{r\ge r_e\}\) in the stereographic coordinates of
-Section~\ref{sec:profiles}. In particular, in Z\"ust's estimate one
-cannot take \(C=0\) or replace the error by \(o(h^2)\). The endpoint
+Here \(A_e\subset\mathcal H_2\) is \(r\ge r_e\) in the stereographic
+coordinates of Section~\ref{sec:profiles}. Thus in Z\"ust's estimate
+neither \(C=0\) nor an error \(o(h^2)\) is possible. The endpoint
 bound with error \(Ch^2\) remains undecided by this argument.
 \end{maincor}
 
-\begin{maincor}\label{cor:linear}
-No linear functional on rational Lipschitz two-chains that depends
-only on the boundary and is bounded in absolute value by \(\Mir\)
-can take the value \(2\pi\) on \(H_0\), even locally about the
-hemisphere. Moreover, for some integer \(N\) and every integer
-\(m\ge N\), including odd \(m\), an integral filling of
-\(m j_\#\curr{\Gamma}\) has mass strictly below \(2\pi m\).
+\begin{maincor}[Failure of linear calibrations]\label{cor:linear}
+For every \(n\ge2\) and each of the five masses, no linear functional
+on rational Lipschitz \(n\)-chains that depends only on the boundary
+and is bounded in absolute value by \(\Mb\) takes value \(W_n\) on
+\(H_n\). This holds in \(V_n\), \(E(\Sph^{n-1})\) and \(\ell^\infty\),
+even locally about \(\mathcal H_n\). In particular a closed form
+of unit comass satisfying Stokes' formula cannot calibrate \(H_n\).
 \end{maincor}
 
-These statements concern different competitors from the single
-Riemannian surface in Gromov's conjecture. They are also compatible
-with lower bounds obtained by calibration after projection to finitely
-many distance coordinates. For example, Z\"ust
-\cite[Corollary~4.5]{Zpoly} obtains \(11\pi^2/20\) for the
-Ambrosio--Kirchheim mass of metric fillings. The obstruction here
-concerns the sharp value \(2\pi\).
+\begin{maincor}[All large multiplicities]\label{cor:mult}
+For every \(n\ge2\) and all sufficiently large integers \(m\),
+including odd \(m\), there is an integral Lipschitz chain \(I_{n,m}\)
+with \(\partial I_{n,m}=m C_n\) and \(\Mb(I_{n,m})<m W_n\)
+simultaneously for all five masses in each of the three spaces.
+\end{maincor}
+
+There is a separate obstruction to approximating \(2\pi\) by
+calibrations in finitely many coordinates. Z\"ust
+\cite[Corollary~4.5]{Zpoly} obtains the lower bound \(11\pi^2/20\)
+for Ambrosio--Kirchheim mass this way. In
+Corollary~\ref{cor:polygon} we bound the entire family of sampled
+filling areas strictly below \(2\pi\), answering
+\cite[Question~1.1]{Zpoly} negatively.
 
 \paragraph{How the saving arises.}
 At each point of the hemisphere we perturb its distance profile by
@@ -166,18 +218,199 @@ strips whose total mass tends to zero.
 
 In units of \(2\pi\eps^2\), the limiting gain on the graphs is \(4\).
 A circular bound on the derivatives along the disks gives exactly
-\(4\) for their cost. The decisive observation is that in one direction
-the disk can be stretched inside the unit ball of its induced norm.
-The resulting upper bound for the cost is \(6\sqrt{13}-18<4\).
-There is a second difficulty at the boundary. Taking a supremum over
-the profile coordinates too early gives a large error when \(z\) is
-cut off. We first transport this error along the great circles of the
-unperturbed profiles. Its remaining contribution is then controlled
-by a logarithmic cutoff. Sections~\ref{sec:planes}--\ref{sec:vertical}
-give the two estimates, Section~\ref{sec:chains} realizes them by finite
-chains, and Section~\ref{sec:cutoff} proves the strict inequality.
+\(4\) for their cost. In one direction the disk can be stretched
+inside the unit ball of its induced norm. The resulting upper bound
+for the cost is \(6\sqrt{13}-18<4\). A second difficulty arises at
+the boundary. Taking a supremum over the profile coordinates too
+early gives a large error when \(z\) is cut off. We first transport
+this error along great circles. A logarithmic cutoff then controls
+its integral. Sections~\ref{sec:planes}--\ref{sec:cutoff} carry out
+this construction.
 
-\section{Profile coordinates and inscribed Riemannian mass}\label{sec:profiles}
+For Holmes--Thompson and Busemann--Hausdorff area the directional
+variation of the horizontal rows yields a further gain of
+\(8\log 2-4\) before cutoff errors (Section~\ref{sec:angular}).
+To pass to higher dimensions we suspend the profiles. The same
+factor that contracts the perturbed directions occurs in the round
+volume element. This gives the normalized monotonicity theorem of
+Section~\ref{sec:suspension}. A hexagon shows why mass\(^*\) requires
+a separate comparison after suspension.
+
+\section{Mass and profile coordinates}\label{sec:profiles}
+
+\subsection*{Five volume densities}
+
+Let \(N\) be a norm on \(\R^d\), \(d\ge1\), with unit ball \(B\).
+Write \(B^\circ=\{\ell:|\ell(v)|\le1\text{ for }v\in B\}\),
+\(\omega_d=|\mathbb B^d|\) for the Euclidean unit ball volume, and
+\(\Delta(B)=\max_{v_i\in B}|\det(v_1,\ldots,v_d)|\).
+Let \(E\) be a largest centered ellipsoid in \(B\). It exists by
+compactness of the positive semidefinite matrices \(A\) with
+\(A\overline{\mathbb B}^d\subset B\), since some admissible determinant
+is positive. We use the following normalizations, writing either
+the norm or its ball as argument.
+\begin{equation}\label{eq:densities}
+\begin{aligned}
+ \sigma_{\rm ir}(B)&=\omega_d/|E|,&
+ \sigma_{\rm BH}(B)&=\omega_d/|B|,&
+ \sigma_{\rm HT}(B)&=|B^\circ|/\omega_d,\\
+ \sigma_{m^*}(B)&=\Delta(B^\circ),&
+ \sigma_{\rm FF}(B)&=1/\Delta(B).
+\end{aligned}
+\end{equation}
+The first three are inscribed Riemannian, Busemann--Hausdorff and
+Holmes--Thompson volume. The last two are Gromov's mass\(^*\)
+(Benson volume) and mass (the Federer--Fleming convention on the
+tangent space). Indeed the parallelotope \(|\ell_i(v)|\le1\)
+has volume \(2^d/|\det(\ell_i)|\) for independent rows, and contains
+\(B\) exactly when all rows belong to \(B^\circ\). Dually, the least
+product of the norms of vectors spanning a parallelepiped of volume
+one is \(1/\Delta(B)\), by normalizing the vectors.
+
+Each density is zero on degenerate seminorms, is increasing in the
+pointwise order of seminorms, and satisfies
+\(\sigma_\bullet(N\circ A)=|\det A|\sigma_\bullet(N)\) for linear
+endomorphisms \(A\). These facts follow by inclusion and change of
+variables. All five give density one on the Euclidean ball.
+
+\begin{prop}[Domination]\label{prop:dom}
+For every origin-symmetric convex body in every dimension \(d\ge1\),
+\[
+ \sigma_{\rm HT}\le\sigma_{\rm BH}\le\sigma_{\rm ir},\qquad
+ \sigma_{m^*}=\sigma_{\rm AK}\le\sigma_{\rm ir},\qquad
+ \sigma_{\rm FF}\le\sigma_{\rm ir}.
+\]
+The same inequalities hold for masses of rectifiable currents.
+\end{prop}
+
+\begin{proof}
+Write \(E=A\overline{\mathbb B}^d\), \(\det A>0\). Then
+\(\sigma_{\rm ir}=1/\det A\). The volume of \(B\) is at least
+\(|E|\), and the vectors \(Ae_i\) belong to \(B\). These observations
+give the bounds for \(\mathrm{BH}\) and \(\mathrm{FF}\).
+Every dual row lies in \(A^{-\mathsf T}\overline{\mathbb B}^d\),
+so Hadamard's inequality gives the bound for \(m^*\).
+In fact the identity from the Euclidean space with unit ball \(E\)
+to the space with ball \(B\) is a contraction. Thus every normalized
+volume monotone under linear contractions is bounded by
+\(\sigma_{\rm ir}\).
+
+We give the symmetric Blaschke--Santal\'o argument for the remaining
+comparison \(|B|\,|B^\circ|\le\omega_d^2\). We need only the
+inequality \(|(D-D)/2|\ge|D|\) for a convex body \(D\). For
+completeness, \(|(D+F)/2|\ge\sqrt{|D||F|}\) follows by induction
+from the interval case. At the heights \(x(t),y(t)\) cutting off
+fractions \(t\in(0,1)\) of the two volumes from below, let the
+section volumes be \(a,b\), respectively. Interior section volumes
+are positive and continuous by convexity. The section of the
+midpoint sum at \((x+y)/2\) has volume at least \(\sqrt{ab}\) by
+induction, and the derivative of this height is
+\((|D|/a+|F|/b)/2\). Their product is at least
+\(\sqrt{|D||F|}\). Integration proves the assertion with \(F=-D\)
+as a special case.
+
+Center each chord of \(B\) parallel to a unit vector \(e\) about
+\(e^\perp\), obtaining the Steiner symmetral \(B'\). This preserves
+volume, convexity (the chord length is concave) and central
+symmetry. Write a chord over \(x\in e^\perp\) as
+\([c(x)-l(x),c(x)+l(x)]\). If \((p,t),(q,-t)\in B^\circ\), adding
+the two polar constraints gives
+\[
+ \langle(p+q)/2,x\rangle+|t|l(x)\le1.
+\]
+Thus the section of \((B')^\circ\) at \(t\) contains
+\((D_t-D_t)/2\), where \(D_t\) is the section of \(B^\circ\) at \(t\).
+In dimension \(d\ge2\) the section inequality and integration give
+\(|(B')^\circ|\ge|B^\circ|\). The case \(d=1\) is immediate.
+
+To see why this suffices, fix concentric inner and outer Euclidean
+balls of positive radii bounding \(B\). Among symmetric convex
+bodies between them of volume \(|B|\) and polar volume at least
+\(|B^\circ|\), minimize the second moment about zero. A minimizer
+exists. Indeed the support functions are uniformly bounded and
+equicontinuous on the sphere. A uniform limit is again a support
+function by sublinearity, and the inner radius turns uniform
+convergence into inclusions between dilates with factors tending to
+one. This gives continuity of both volumes and of the moment.
+Centering chords preserves the ball constraints and decreases the
+moment by \(\int 2l(x)c(x)^2\dd x\). Hence for a minimizer all
+interior chords in every direction are centered, by continuity on
+the interior of the projection. Reflection symmetry in every
+hyperplane through zero forces a ball. Its volume product is
+\(\omega_d^2\), as required.
+
+\smallskip
+\noindent\emph{The metric current density.}
+On a normed \(d\)-space the Ambrosio--Kirchheim mass density is
+exactly \(\Delta(B^\circ)\). In fact for a Lipschitz chart \(\varphi\)
+and 1-Lipschitz test functions \(\pi_i\), the rows
+\(\ell_i=d(\pi_i\circ\varphi)_x\) satisfy
+\(|\ell_i(v)|\le N_x(v)\), where \(N_x=\md(\varphi)_x\) is the
+metric differential. Thus for a multiplicity \(\vartheta\)
+\[
+ \left|\int \vartheta(x) f(\varphi(x))\det(\ell_i)\dd x\right|
+ \le \int |\vartheta(x) f(\varphi(x))|\,\sigma_{m^*}(N_x)\dd x .
+\]
+If \(N_x\) has a kernel, all rows annihilate it. In a normed space
+with the identity chart the reverse density bound follows by testing
+with maximizing linear coordinates and localizing the coefficient
+\(f\) to the two signs of \(\vartheta\).
+
+Here are details of passage to general charts. By metric
+differentiation and the rectifiable representation
+\cite{Kir,AK}, use disjoint bi-Lipschitz chart images with signed
+multiplicities. For each \(\eta>0\) split each parameter set up to
+null sets into countably many Borel pieces on which
+\[
+ N_*(x-x')\le d(\varphi(x),\varphi(x'))
+                 \le(1+\eta)N_*(x-x')
+\]
+for a fixed norm \(N_*\) on each piece. Indeed, approximate the
+metric differentials by a countable dense family of norms with
+small relative error, group points with a common lower bound on
+the radius of the differential estimate, and subdivide into sets
+of smaller diameter. Rescale the approximating norm for the lower
+inequality. The same bounds compare \(N_x\) with \(N_*\) at density
+points. Maximizing rows for \(N_*\) pulled back by the inverse chart
+are 1-Lipschitz there and extend by infima of distance cones. Their
+parameter derivatives on the piece are the original rows almost
+everywhere, since agreement on a density set determines a derivative.
+Restricting the mass inequality to each sign on the piece (bounded
+Borel coefficients follow by measure approximation) gives a lower
+bound \((1+\eta)^{-d}\) times the integral of
+\(|\vartheta|\sigma_{m^*}(N_x)\). Summing and letting \(\eta\downarrow0\)
+proves equality. Integration of the density comparisons against
+absolute multiplicity now proves the mass assertions.
+\end{proof}
+
+\subsection*{Chains and the area bound}
+
+A finite rational Lipschitz \(d\)-chain is a finite sum
+\(T=\sum_i a_i(\varphi_i)_\#\curr{\Omega_i}\), with
+\(a_i\in\mathbb Q\), bounded oriented Lipschitz domains
+\(\Omega_i\subset\R^d\), and maps Lipschitz on their closures.
+We allow oriented manifolds by subdivision into charts. Boundary
+is taken in the sense of currents. The metric differential is the
+seminorm determined almost everywhere by
+\(d(\varphi(x+v),\varphi(x))=N_x(v)+o(|v|)\).
+By the area formula \cite{Kir,AK} and the change of variables above,
+\begin{equation}\label{eq:mass}
+ \Mb(T)\le\sum_i |a_i|\int_{\Omega_i}
+                   \sigma_\bullet(\md(\varphi_i)_x)\dd x .
+\end{equation}
+Indeed, decompose into bi-Lipschitz pieces off the zero-Jacobian
+part, and on overlaps add the signed multiplicities before taking
+absolute values. In disjoint rectifiable charts with net
+multiplicities \(\vartheta_i(x)\) the corresponding sum with
+\(|\vartheta_i(x)|\) is equality. In particular isometries preserve
+mass and 1-Lipschitz pushforwards do not increase it, by pointwise
+comparison of metric differentials in those charts. See also
+\cite[\S2.1, Lemmas~2.5--2.6]{Z}.
+
+\subsection*{The circle profiles}
+
+In Sections~\ref{sec:profiles}--\ref{sec:angular} write \(V=V_2\),
+\(j=j_2\) and index \(U\in V\) by \(U_a=U(e^{-ia})\).
 
 Use stereographic coordinates \(w=re^{i\chi}\) on the closed unit disk
 \(\overline{\D}\subset\C\). The spherical point is
@@ -200,18 +433,7 @@ arc in one direction to the equator. Both points lie on the same
 minimizing semicircle from that endpoint, so its coordinate realizes
 their distance. Continuity gives the assertion on the closed hemisphere.
 In particular \(j=\iota|_\Gamma\) is an isometry, oriented by increasing
-\(\chi\), and \(H_0=\iota_\#\curr{\overline{\D}}\) has mass \(2\pi\).
-
-For later use, in these coordinates the injective hull is
-\[
- E(\Gamma)=\{u\in V:\Lip(u)\le 1,\ u(a+\pi)=-u(a)\}.
-\]
-This is the distance-function model of Isbell and Dress
-\cite{Isbell,Dress}, with the change of coordinates
-\(d(a)\mapsto\pi/2-d(-a)\). See \cite[Proposition~2.7 and Lemma~2.9]{Z}
-for the circle and its isometric hemisphere. In particular
-\(\iota(\overline{\D})\subset E(\Gamma)\). We will use an explicit
-retraction in Section~\ref{sec:consequences}.
+\(\chi\), and \(H_2=\iota_\#\curr{\overline{\D}}\) has mass \(2\pi\).
 
 \paragraph{The perturbation.}
 For \(z\in\C\) put
@@ -227,15 +449,8 @@ perturbed profile will be
 \(\Phi(w,z)=\Pp(w,z)+\eps^2 q(w)\), with \(q\) independent of \(z\).
 
 \paragraph{The area comparison.}
-We use metric currents as in Ambrosio and Kirchheim \cite{AK} and
-the Finsler mass conventions of \cite[\S2.1, Lemmas~2.5 and~2.6]{Z}.
-For a norm \(\sigma\) on \(\R^2\), let \(\mathcal E_\sigma\) be a
-maximum-area ellipse in its unit ball. The inscribed Riemannian
-Jacobian is
-\[
-        \Jir(\sigma)=\frac{\pi}{\mathcal L^2(\mathcal E_\sigma)} .
-\]
-It is zero for a degenerate seminorm. On \(\{|w|\le r_e\}\), the
+For a norm \(N\) on \(\R^2\), \(\Jir(N)\) is \(\pi\) divided by
+the maximum area of an ellipse in its unit ball. On \(\{|w|\le r_e\}\), the
 coordinate maps \((x,a)\mapsto\Phi(x)_a\) on each parametrized piece
 below are jointly \(C^1\), using Cartesian coordinates at the pole
 and splitting the joining strips at their seams. This follows from
@@ -251,15 +466,8 @@ plane satisfies \(\|d\Phi_a\|_{e,*}\le 1\) for every \(a\), its unit
 ellipse lies in the induced unit ball. Consequently
 \(\Jir(\md(\Phi)_x)\le\sqrt{\det A}\).
 
-Integration bounds the mass of the pushforward. This bound adds with
-absolute coefficients even when pieces overlap, since the absolute
-multiplicity after summation is at most the sum of absolute
-multiplicities. For the tangent-plane density formula of
-\cite[Lemma~2.6]{Z} one can embed \(V\) isometrically in
-\(\ell^\infty=(\ell^1)^*\) by evaluation on a countable dense set.
-Mass is invariant under isometries and decreases under \(1\)-Lipschitz
-pushforward by \cite[Lemma~2.5(5)]{Z}. On the untouched rim collar
-we use the isometry \(\iota\) directly.
+We use \eqref{eq:mass} to add these bounds with absolute coefficients.
+On the untouched rim collar we use the isometry \(\iota\) directly.
 
 \section{A family of tangent planes}\label{sec:planes}
 
@@ -374,9 +582,11 @@ For sufficiently small positive \(\eps\) and every \(w\in\D\)
 (\(r<1\)), we have in the metric \(2|L\xi|\)
 \begin{equation}\label{eq:quad}
  \|d\Pp_a\|_{2|L\xi|,*}^2
- \le 1+2\eps^2 R(w,E_a)+O_k(\eps^3),\qquad
- R(w,E_a)=100\bigl(\beta+(k')^2|h|^2\bigr).
+ \le 1+2\eps^2 R(w,E_a)
+       -4\eps^2 k^2\bigl(\im(\theta u h)\bigr)^2+O_k(\eps^3),
 \end{equation}
+where \(R(w,E_a)=100\bigl(\beta+(k')^2|h|^2\bigr)\).
+When \(k'=\beta=0\) this is an equality up to \(O_k(\eps^3)\).
 \end{lemma}
 
 \begin{proof}
@@ -406,7 +616,8 @@ together contribute
       2k^2\bigl(\re(su^2h^2)-|h|^2\bigr)
            =-4k^2\bigl(\im(\theta u h)\bigr)^2\le 0
 \]
-to the coefficient of \(\eps^2\). The remaining contribution is at
+to the coefficient of \(\eps^2\). All other quadratic contributions
+vanish if \(k'=0\). Their sum is at
 most \(4|k'h|^2+4|k'h|(4k+|B|)\). Set \(X=|k'h|\). By
 \eqref{eq:frame}, \(|B|\le4k+2X\), so this last bound is at most
 \[
@@ -501,7 +712,8 @@ The area of this metric over the base, divided by \(2\pi\), is
 In the squared dual norm for \(2|L\xi|\), the cross term contributed
 by \(\eps^2dq_a\) is \(2\eps^2dq_a(E_a)+O_k(\eps^3)\).
 Indeed at \(\eps=0\) the metric is \(ds_0\) and the original row is
-\(df_a\). The estimate follows from \eqref{eq:quad} and
+\(df_a\). Dropping the negative square, we obtain the estimate from
+\eqref{eq:quad} and
 \eqref{eq:transport} upon taking the square root and increasing \(C_k\).
 The scalar in \eqref{eq:metric} is positive for small \(\eps\), even
 where \(b_0<0\). The real determinant of \(L\) is \(1-\eps^2B^2>0\).
@@ -526,6 +738,9 @@ The mass of a vertical disk is at most
   \eps^2 k(r)^2 D_0(r)\bigl(1+O_k(\eps)\bigr),\qquad
   D_0(r)=\frac{4\pi(1+r^2)^2}{\sqrt{1+4r^2/9}} .
 \end{equation}
+A second bound replaces \(D_0\) by
+\(D_0^{\rm round}(r)=4\pi(1+r^2)^2\) and needs only the Euclidean
+norm of the rows.
 \end{lemma}
 
 \begin{proof}
@@ -543,7 +758,9 @@ Since \(D=(1-r^2)^2+4r^2x^2\), we have
  1-|V_0|^2=\frac{4r^2x^2}{D},\qquad
  \re V_0=\frac{(1-r^2)x(4x^2-3+r^2)}{D}.
 \]
-The loss in the squared norm therefore controls the square of the
+Already \(|V_0|\le1\) gives the round bound, using
+\(2(1+r^2)|dz|\) as the comparison norm at zero. For the sharper
+bound the loss in the squared norm controls the square of the
 real component. Indeed, \(|4x^2-3+r^2|\le 3\) and
 \(D\ge(1-r^2)^2\) give
 \[
@@ -623,7 +840,7 @@ so the map extends across the center. At the rim all sheets give
 \(j(e^{i\chi})\) and the weights add to one.
 
 \paragraph{Changing slopes.}
-At \(r_i\), let \(m=m_i,\ n=m_{i+1}\) and \(d=m-n\).
+At \(r_i\), let \(m=m_i,\ m'=m_{i+1}\) and \(d=m-m'\).
 In the torus with coordinates \((\chi,\alpha)\) the incoming curves
 have positive angular orientation and the outgoing curves negative
 angular orientation. Set \(v=\chi/(2\pi)\). Pair the incoming index
@@ -632,7 +849,7 @@ angular orientation. Set \(v=\chi/(2\pi)\). Pair the incoming index
 half-integer crossings use the lifted phases
 \[
      A_\ell(v)=\frac{2\pi}{N}(\ell+mv),\qquad
-     B_\ell(v)=\frac{2\pi}{N}(\ell+\nu(v)+nv).
+     B_\ell(v)=\frac{2\pi}{N}(\ell+\nu(v)+m'v).
 \]
 Use one-sided values at the ends of each interval. Join these phases by
 the strip
@@ -660,7 +877,9 @@ and there are none for \(d=0\). Compose the strips with the profile
 map on the torus at \(r_i\). At every jump insert the vertical disk
 of Lemma~\ref{lem:disk} with coefficient
 \(-\operatorname{sgn}(d)/N\) relative to the complex orientation.
-This cancels the residual circle exactly as a current. All patches
+Subdividing the disk edge at the indicated endpoints cancels
+these intervals with their parametrizations up to oriented
+reparametrization. All patches
 are Lipschitz and finite in number.
 
 \paragraph{Cost at fixed partition.}
@@ -836,64 +1055,588 @@ Without the denominator from the ellipse, the integral would be
 error coefficient is \(4000+16+576=4592\).
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Fix \(L_0=10^6\). Then
+\begin{prop}[The two-dimensional filling]\label{prop:base}
+Fix \(L_0=10^6\). For each sufficiently small \(\eps>0\) one of
+the finite chains \(T_2\) of Section~\ref{sec:chains} satisfies
 \[
-       6\sqrt{13}-22+\frac{4592}{10^6}<-0.362 ,
+  \partial T_2=C_2,\qquad
+  \Mir(T_2)/(2\pi)\le 1-0.362\,\eps^2,\qquad
+  h(\spt T_2,\mathcal H_2)\le C_k\eps .
 \]
-as follows by squaring \(6\sqrt{13}<22-0.362-4592/10^6\).
-With this cutoff fixed, all constants in the Taylor estimates are
-finite. By Proposition~\ref{prop:finite} the normalized infimum is
-at most \(1-\eps^2/3\) for all sufficiently small positive \(\eps\).
-For each such \(\eps\) choose one of the finite chains \(S_\eps\)
-of Section~\ref{sec:chains} with
+\end{prop}
+
+\begin{proof}
+We have \(6\sqrt{13}-22+4592/10^6<-0.362\), by squaring
+\(6\sqrt{13}<22-0.362-4592/10^6\). With this cutoff fixed all
+constants in the Taylor estimates are finite. The strict margin in
+Lemma~\ref{lem:budget} absorbs the \(O_k(\eps^3)\) term and leaves
+room to choose a finite chain in Proposition~\ref{prop:finite}.
+Smoothness of \(\Pp\) on the compact subdisk and boundedness of \(q\)
+give \(\|\Phi(w,z)-\iota(w)\|_\infty\le C_k\eps\) throughout
+\(\mathcal U_\eps\), including the strips and disks.
+\end{proof}
+
+\section{The extra area saving from the horizontal rows}\label{sec:angular}
+
+An ellipse bound forgets where the rows are short. Both the area
+of the polar unit ball and that of the primal ball detect this
+variation. We first measure it on the prescribed planes, then pass
+to the same finite chains as in Proposition~\ref{prop:base}.
+
+\begin{prop}\label{prop:angular}
+On the disk \(0\le r\le1-2\delta\), the horizontal density relative
+to \(dA_0\), for \(\bullet=\mathrm{HT},\mathrm{BH}\), is at most
+\begin{equation}\label{eq:improved}
+  1+\eps^2\bigl(2b_0(Z)-B^2-2(1-r^4)\bigr)+O_k(\eps^3),
+\end{equation}
+uniformly in the phase.
+\end{prop}
+
+\begin{proof}
+On this disk \(k=1\), \(k'=\beta=p=0\), \(G(Z)=G(1)/Z\).
+In particular the correction contributes even here. In the variable
+\(v=2L\xi\), identify a covector with the complex number \(a_*\)
+acting by \(v\mapsto\re(a_* v)\). This identification differs from
+the usual Euclidean one by a reflection and preserves area.
+Let \(a_\eps(a)\) represent the row \(d\Phi_a\). By
+\eqref{eq:diff}, \eqref{eq:quad} and \eqref{eq:transport},
+\begin{equation}\label{eq:short}
+ \begin{aligned}
+ a_\eps(a)&=\theta+O_k(\eps),\\
+ |a_\eps(a)|^2
+ &=1+2\eps^2 b_0(Z)-4\eps^2\bigl(\im(\theta u h)\bigr)^2
+        +O_k(\eps^3).
+ \end{aligned}
+\end{equation}
+In particular the rows span the plane for small \(\eps\).
+Indeed \(\theta=(\zeta-r^2\bar\zeta)/|\zeta-r^2\bar\zeta|\)
+runs once around the circle, being the radial normalization of an
+orientation-preserving linear image of the circle.
+
+Put
 \[
-       \partial S_\eps=j_\#\curr{\Gamma},\qquad
-       \Mir(S_\eps)\le 2\pi(1-\eps^2/4).
+ W(\tau)=\frac{u(1-r^4)\tau^3}{1+r^2\tau^2},
+ \qquad F_{r,u}(\phi)=\bigl(\im W(e^{i\phi})\bigr)^2 .
 \]
-This only requires approximating a strict upper bound with some
-room to spare. Smoothness of \(\Pp\) on the compact subdisk and
-boundedness of \(q\) give
-\(\|\Phi(w,z)-\iota(w)\|_\infty\le C_k\eps\) throughout
-\(\mathcal U_\eps\), including the strips and disks. Compactness of
-the hemisphere gives the neighborhood assertion.
+Then \(W(\theta)=\theta u h\) by \eqref{eq:frame}.
+All angular derivatives through order two are bounded uniformly for
+the fixed cutoff. Thus replacing \(\theta\) by
+\(a_\eps(a)/|a_\eps(a)|\) in this square costs \(O_k(\eps)\).
+Taking the square root in \eqref{eq:short} shows that the rows
+lie in the radial body \(K_\eps\) of radius
+\[
+ r_{\max}(\phi)=1+\eps^2 b_0(Z)-2\eps^2 F_{r,u}(\phi)+C_k\eps^3 .
+\]
+Here \(C_k\) is independent of the angle. This positive radius is
+\(\pi\)-periodic and \(1+O_k(\eps^2)\) in \(C^2\). Its curvature has
+the sign of
+\(r_{\max}^2+2(r_{\max}')^2-r_{\max}r_{\max}''
+=1+O_k(\eps^2)>0\), so \(K_\eps\) is strictly convex.
+For the horizontal norm in the variable \(v\), write \(D\) for
+its unit ball. Its polar is the closed convex hull of the rows
+and their negatives, since the norm is their absolute supremum.
+Consequently \(D^\circ\subset K_\eps\).
+
+Write \(\langle\cdot\rangle\) for the average in \(\phi\).
+Expanding \((1+r^2\tau^2)^{-1}\) in powers of \(\tau\) and
+applying Parseval gives
+\[
+ \langle |W|^2\rangle=(1-r^4)^2\sum_{j\ge0}r^{4j}=1-r^4 .
+\]
+Cauchy's formula gives \(\langle W^2\rangle=W(0)^2=0\), since
+\(W\) is holomorphic on a neighborhood of the closed disk. Hence
+\begin{equation}\label{eq:average}
+ \frac1{2\pi}\int_0^{2\pi}F_{r,u}(\phi)\dd\phi
+       =\tfrac12\langle |W|^2-\re(W^2)\rangle
+       =\frac{1-r^4}{2}.
+\end{equation}
+The independence of \(u\) is important because the sheets will
+change phase with the partition.
+
+For Holmes--Thompson area, polar coordinates now give
+\[
+ \sigma_{\rm HT}(D)\le |K_\eps|/\pi
+   =\langle r_{\max}^2\rangle
+   =1+2\eps^2 b_0-2\eps^2(1-r^4)+O_k(\eps^3).
+\]
+For Busemann--Hausdorff area use \(K_\eps^\circ\subset D\).
+The support function of \(K_\eps^\circ\) in direction
+\(e_\phi=(\cos\phi,\sin\phi)\) is, by bipolarity,
+\[
+ h_*(\phi)=1/r_{\max}(\phi)
+       =1-\eps^2 b_0+2\eps^2 F_{r,u}(\phi)+O_k(\eps^3).
+\]
+Indeed the largest \(t\) with \(t e_\phi\in K_\eps\) satisfies
+\(t h_*(\phi)=1\). Here \(h_*'=O_k(\eps^2)\) and
+\(h_*+h_*''>0\). Parametrizing the boundary by
+\(h_*e_\phi+h_*'e_\phi'\), taking the area determinant and
+integrating by parts yields
+\[
+ \frac{|D|}{\pi}\ge
+ \frac{|K_\eps^\circ|}{\pi}
+ =\langle h_*^2-(h_*')^2\rangle
+ =1-2\eps^2 b_0+2\eps^2(1-r^4)+O_k(\eps^3).
+\]
+The reciprocal gives the same upper estimate as for
+\(\mathrm{HT}\). Returning from \(2L\xi\) to \(2\xi\) multiplies
+both densities by \(\det L=1-\eps^2B^2\), proving
+\eqref{eq:improved}.
+\end{proof}
+
+\begin{prop}[Simultaneous savings]\label{prop:savings}
+For \(L_0=10^6\) and all sufficiently small \(\eps>0\) the choice
+in Proposition~\ref{prop:base} can also satisfy, for both
+\(\bullet=\mathrm{BH},\mathrm{HT}\),
+\[
+ \frac{\Mb(T_2)}{2\pi}\le 1-1.907\,\eps^2.
+\]
+Using only the round estimate for the vertical disks gives the
+bound \(1-1.540\,\eps^2\) for these two masses.
+\end{prop}
+
+\begin{proof}
+The extra term integrates, with \(t=r^2\), to
+\begin{equation}\label{eq:log}
+ \int_0^1\mu(r)\,2(1-r^4)\dd r
+ =4\int_0^1\left(\frac{2}{1+t}-1\right)\dd t=8\ln 2-4 .
+\end{equation}
+On \(1-2\delta<r\le1\) we retain the inscribed Riemannian estimate
+of Proposition~\ref{prop:sheets}. The discarded integrand is
+\(8r(1-r^2)/(1+r^2)\le8(1-r)\), so the loss is at most
+\(16\delta^2\). The \(b_0\) integral is still taken over all heights,
+preserving the cancellation of \(G'\).
+
+We justify these bounds on actual sheets. Fix \(L_0\), then \(\eps\).
+For the truncated and rounded slopes \(\lambda\) of
+Section~\ref{sec:chains}, the row error in the \(2L\xi\) frame is
+bounded by
+\[
+ \eta=C_k\eps\sup_{0<r<r_e}\frac{k(r)}{r}
+                                |\lambda(r)-\omega(r)|.
+\]
+On the inner disk the polar of the new norm is contained in
+\(K_\eps+\eta\overline{\mathbb B}^2\subset(1+2\eta)K_\eps\),
+since \(K_\eps\) contains the disk of radius \(1/2\).
+The two area bounds therefore increase by at most a factor
+\((1+2\eta)^2\). Elsewhere use \eqref{eq:metric} with its vanishing
+relative error. By the estimates following \eqref{eq:sum}, first
+choosing \(R_*\) near \(r_e\), then a mesh \(h\) small and finally
+\(N\) large makes \(\eta\) arbitrarily small. At each fixed mesh
+the strips tend to zero as \(N\to\infty\), and the limiting disk
+sums as \(h\downarrow0\) obey the same weighted variation bounds
+for \(D_0\) and \(D_0^{\rm round}\). All these estimates are uniform
+in the phases. We may thus choose one finite partition and denominator
+making every excess in the normalized upper bounds at most \(\eps^3\).
+
+In Lemma~\ref{lem:budget} both disk estimates have error at most
+\(576/L_0\), since \(D_0^{\rm round}/(2\pi)\le8\). Their leading
+costs are respectively \(6\sqrt{13}-18\) and \(4\).
+Writing \(a=4592/L_0\) and \(b=16/L_0^2\), the resulting bounds are
+\(1-c_\bullet\eps^2+O_k(\eps^3)\) with guaranteed coefficients
+\[
+ \begin{aligned}
+ c_{\rm ir}&=22-6\sqrt{13}-a,\\
+ c_{\rm round}&=8\ln 2-4-a-b,\\
+ c_{\rm ell}&=8\ln 2+18-6\sqrt{13}-a-b .
+ \end{aligned}
+\]
+At \(L_0=10^6\) we have \(0.362<c_{\rm ir}<0.363\),
+\(c_{\rm round}>1.540\), and \(c_{\rm ell}>1.907>5.2c_{\rm ir}\).
+Indeed \(3.60555<\sqrt{13}<3.605552\) by squaring, and
+\(\ln 2>0.693147\) follows by keeping the first six terms of
+\(2\sum_{j\ge0}3^{-2j-1}/(2j+1)\).
+The strict margins absorb the cubic errors for small \(\eps\).
+These comparisons concern the proved coefficients, without any
+assertion of optimality.
+\end{proof}
+
+\section{Spherical suspension and normalized filling volume}\label{sec:suspension}
+
+The suspension has to respect distances both in the sphere of
+parameters and in the space of profiles. An ordinary product estimate
+would lose the shrinking factor along the profiles. We recover it by
+writing each suspended coordinate as a spherical distance.
+
+For \(\bullet\in\famil\) define
+\[
+ \Fill(\Sph^{n-1};V_n)
+   =\inf\{\Mb(T): T\text{ a finite rational Lipschitz }n
+                     \text{-chain in } V_n,\ \partial T=C_n\}.
+\]
+\begin{mainthm}[Dimensional monotonicity]\label{thm:monotone}
+For every \(n\ge3\) and \(\bullet\in\famil\),
+\begin{equation}\label{eq:monotone}
+ \frac{\Fill(\Sph^{n-1};V_n)}{\operatorname{Vol}_n(\Sph^n_+)}
+ \le
+ \frac{\Fill(\Sph^{n-2};V_{n-1})}
+      {\operatorname{Vol}_{n-1}(\Sph^{n-1}_+)} .
+\end{equation}
+More directly, each finite rational filling \(T_2\) of \(C_2\)
+admits a finite rational suspension \(T_n\) of boundary \(C_n\) with
+\begin{equation}\label{eq:direct}
+ \frac{\Mb(T_n)}{W_n}\le\frac{\Mb(T_2)}{2\pi},\qquad
+ h(\spt T_n,\mathcal H_n)\le h(\spt T_2,\mathcal H_2).
+\end{equation}
+The suspension is the same for the three masses.
+\end{mainthm}
+
+\subsection*{The profile map}
+
+Write \(l=n-2\) and present the parameter hemisphere as
+\(\Sph^l_+=\{s=(s_0,s_\perp):s_0^2+|s_\perp|^2=1,\ s_0\ge0\}\).
+For \(y=(y_\parallel,y_\perp)\in\Sph^{n-1}\subset\R^2\times\R^l\)
+put \(\eta=y_\parallel/|y_\parallel|\) when defined. Set
+\begin{equation}\label{eq:sus}
+ \Sus_n(U,s)(y)=
+ \arcsin\bigl(s_0|y_\parallel|\sin U(\eta)
+                       +\langle s_\perp,y_\perp\rangle\bigr)
+ \qquad (U\in V_2).
+\end{equation}
+If \(y_\parallel=0\) take any \(\eta\). The first term then vanishes,
+and the factor \(|y_\parallel|\) guarantees continuity there. The
+argument belongs to \([-1,1]\) by Cauchy--Schwarz. Thus
+\(\Sus_n:V_2\times\Sph^l_+\to V_n\) is well defined.
+
+\begin{lemma}\label{lem:warp}
+For a constant-speed shortest arc \(\gamma\) in \(\Sph^l_+\)
+joining \(s\) to \(s'\), put \(b=\max_t\gamma_0(t)\). Then
+\[
+ \|\Sus_n(U',s')-\Sus_n(U,s)\|_\infty
+       \le\sqrt{d(s,s')^2+b^2\|U'-U\|_\infty^2}.
+\]
+In particular the map is globally 1-Lipschitz for the Euclidean
+product of the two distances, and locally the coefficient of the
+profile speed is \(s_0\).
+\end{lemma}
+
+\begin{proof}
+A shortest arc stays in the hemisphere by the positive sine
+interpolation formula for nonantipodal endpoints. For antipodal
+endpoints use the meridian through \((1,0)\). Fix \(y\), and set
+\[
+ \Pi(u,s)=(s_0\cos u,s_0\sin u,s_\perp),\qquad
+ q_y=(0,|y_\parallel|,y_\perp).
+\]
+These are unit vectors in \(\R^n\). The identity
+\begin{equation}\label{eq:dist}
+ \Sus_n(U,s)(y)=\pi/2-d_{\Sph^{n-1}}(\Pi(U(\eta),s),q_y)
+\end{equation}
+works even when the argument of the arcsine is \(\pm1\).
+Interpolate \(u(t)=(1-t)U(\eta)+tU'(\eta)\) on \([0,1]\).
+The squared speed of \(\Pi(u(t),\gamma(t))\) is
+\[
+ |\dot\gamma(t)|^2+\gamma_0(t)^2|\dot u(t)|^2,
+\]
+since the radial and angular vectors in its first two coordinates
+are orthogonal. Bound the distance change by the length of this
+curve and take the supremum over \(y\). As \(s'\to s\), \(b\to s_0\).
+The local bound is sharp. Take \(U\equiv\pi/2\) and
+\(y=(s_0\eta,s_\perp)\), so \(\Pi(U(\eta),s)=q_y\).
+Along \(U_t\equiv\pi/2+at\) and a smooth path \(s(t)\) starting
+at \(s\), the absolute change in this coordinate divided by
+\(|t|\) tends to \(\sqrt{|\dot s(0)|^2+s_0^2a^2}\).
+\end{proof}
+
+\subsection*{Densities of warped products}
+
+\begin{lemma}\label{lem:density}
+For a seminorm \(N\) on \(\R^d\), \(a\ge0\), and \(w\in\R^l\),
+put \(P(v,w)=\sqrt{a^2N(v)^2+|w|^2}\). For \(d,l\ge1\),
+\[
+ \sigma_{\rm ir}(P)\le a^d\sigma_{\rm ir}(N),\quad
+ \sigma_{\rm BH}(P)=a^d\sigma_{\rm BH}(N),\quad
+ \sigma_{\rm HT}(P)=a^d\sigma_{\rm HT}(N).
+\]
+\end{lemma}
+
+\begin{proof}
+If \(a=0\) or \(N\) has a kernel, both sides vanish. Otherwise let
+\(g\) be the inner product whose unit ellipsoid is maximal in the
+unit ball \(B_1\) of \(N\). The norm squared \(a^2g(v,v)+|w|^2\)
+dominates \(P^2\) and has volume density \(a^d\sqrt{\det g}\).
+This proves the first inequality. The slice of the unit ball \(B_2\)
+of \(P\) at \(|w|<1\) is \(a^{-1}\sqrt{1-|w|^2}\,B_1\), so
+\[
+ |B_2|=a^{-d}|B_1|\int_{\mathbb B^l}(1-|w|^2)^{d/2}\dd w
+      =a^{-d}|B_1|\,\omega_{d+l}/\omega_d .
+\]
+The integral follows by slicing a Euclidean ball. Cauchy--Schwarz,
+with equality by choosing norming vectors in the two factors and
+scaling their lengths, gives
+\(P^*(p,q)^2=a^{-2}N^*(p)^2+|q|^2\). Applying the slice formula
+to this dual norm gives
+\(|B_2^\circ|=a^d|B_1^\circ|\omega_{d+l}/\omega_d\).
+The two equalities follow from \eqref{eq:densities}.
+\end{proof}
+
+\paragraph{Why mass\(^*\) must be compared after suspension.}
+Let \(B_1^\circ\) be the regular hexagon with vertices
+\(v_j=(2/\sqrt3)(\cos(j\pi/3),\sin(j\pi/3))\), \(0\le j<6\).
+A maximal determinant occurs at vertices by linearity in each
+variable. Thus \(\sigma_{m^*}(B_1)=2/\sqrt3\).
+Also \(\sigma_{\rm ir}(B_1)=4/3\). Indeed an inscribed ellipse with
+shape matrix \(A\) (the image of the unit disk by \(A^{1/2}\))
+satisfies \(v_j^{\mathsf T}Av_j\le1\). Averaging gives
+\((2/3)\operatorname{tr} A\le1\), hence
+\(\sqrt{\det A}\le3/4\), attained by \(A=(3/4)I\).
+Take \(a=1,l=1\). The three rows
+\[
+ w_j=\bigl(\sqrt{2/3}\,v_{2j},1/\sqrt3\bigr)
+       \in B_2^\circ,\qquad j=0,1,2,
+\]
+have determinant of absolute value \(4/3\), by expanding along the
+last column (three equal minors with their signs). Consequently
+\[
+ \frac{2}{\sqrt3}=\sigma_{m^*}(B_1)
+   <\frac43\le\sigma_{m^*}(B_2)
+   \le\sigma_{\rm ir}(B_2)\le\sigma_{\rm ir}(B_1)=\frac43.
+\]
+Thus the warped estimate with the original mass\(^*\) on the right
+fails already in dimension three. For the simultaneous assertion we
+suspend the inscribed Riemannian bound and use
+Proposition~\ref{prop:dom} in the target dimension.
+
+\subsection*{Products and cancellation}
+
+We record why estimates for suspensions can use the mass of the
+input current itself. Let \(T\) be a finite Lipschitz \(d\)-chain
+and \(D\) a bounded oriented Lipschitz domain in \(\R^l\).
+Use the order \(T\) first, \(D\) last. On each patch take the
+product with \(D\). The resulting current \(T\times\curr D\)
+depends only on \(T\). Indeed, on a test tuple \((f,\pi_1,\ldots,
+\pi_{d+l})\) expand the parameter determinant in its last \(l\)
+columns. For each set \(J\) of \(l\) rows this gives, up to the
+cofactor sign,
+\[
+ \int_D T\left(f(\cdot,w)
+       \det D_w\pi_J(\cdot,w),\ (\pi_i(\cdot,w))_{i\notin J}\right)
+          \dd w .
+\]
+The minor is a bounded Borel coefficient, defined by difference
+quotients and set to zero where necessary. Fubini and ordinary
+differentiability of the pulled-back real tests justify the formula
+on each chart. It also holds for disjoint bi-Lipschitz charts with
+net multiplicities, by the same expansion at density points.
+The integrals are absolutely summable by the mass bound on the
+tests. This proves independence and allows estimation after
+cancellation. In particular the support is contained in
+\(\spt T\times\overline D\). Stokes on each product gives
+\begin{equation}\label{eq:product}
+ \partial(T\times\curr D)
+  =(\partial T)\times\curr D+(-1)^d T\times\partial\curr D .
+\end{equation}
+
+\subsection*{The direct suspension and its boundary}
+
+Parametrize the parameter hemisphere by
+\[
+ \sigma(w)=\left(\frac{1-|w|^2}{1+|w|^2},
+                 \frac{2w}{1+|w|^2}\right),\qquad
+ w\in\overline{\mathbb B}^{\,l},\qquad
+ \lambda(w)=\frac2{1+|w|^2}.
+\]
+It is a smooth diffeomorphism up to the boundary with inverse
+\(s_\perp/(1+s_0)\). Differentiation gives
+\(\sigma^*g_{\Sph^l}=\lambda^2|dw|^2\).
+For \(T_2=\sum_i a_i(\varphi_i)_\#\curr{\Omega_i}\) set
+\begin{equation}\label{eq:prodchain}
+ \widetilde\varphi_i(x,w)=\Sus_n(\varphi_i(x),\sigma(w)),\qquad
+ T_n=\sum_i a_i(\widetilde\varphi_i)_\#
+                         \curr{\Omega_i\times\mathbb B^l}.
+\end{equation}
+These are finitely many Lipschitz patches by Lemma~\ref{lem:warp}.
+
+Here is the boundary calculation directly on the parameters.
+Pull back a Lipschitz test \((f,\pi_1,\ldots,\pi_{n-1})\) to
+\((g_0,\ldots,g_{n-1})\) on a patch and write
+\(\alpha=g_0\,dg_1\wedge\cdots\wedge dg_{n-1}\).
+With the base coordinates first, Euclidean Stokes gives
+\[
+ \int_{\Omega_i\times\mathbb B^l}dg_0\wedge\cdots\wedge dg_{n-1}
+   =\int_{\partial\Omega_i\times\mathbb B^l}\alpha
+    +\int_{\Omega_i\times\partial\mathbb B^l}\alpha .
+\]
+The second sign is \((-1)^2\). The second integral vanishes because
+at \(|w|=1\) the map equals \(j_n(0,w)\) independently of \(x\),
+so the tangential rank is at most \(l-1=n-3\).
+In the first integral all internal arcs of
+Section~\ref{sec:chains} cancel after the same subdivisions and
+reparametrizations, now with \(w\) fixed. For an arbitrary filling
+the product identity \eqref{eq:product} gives exactly the same
+reduction to \(C_2\times\curr{\mathbb B^l}\).
+On the surviving rim \eqref{eq:sus} becomes
+\[
+ \Sus_n(j_2(\xi),\sigma(w))=j_n(\Psi_n(\xi,w)),\qquad
+ \Psi_n(\xi,w)=(s_0(w)\xi,s_\perp(w)).
+\]
+On \(\Sph^1\times\mathbb B^l\) this is a diffeomorphism onto
+\(\Sph^{n-1}\setminus(\{0\}\times\Sph^{n-3})\), by recovering
+\(\xi\) as the direction of the first two coordinates and then
+inverting \(\sigma\). The omitted set has codimension two. At
+\((e_1,0)\) the outward normal followed by the positive tangent
+frame maps to \((e_1,e_2,2e_3,\ldots,2e_n)\), of determinant
+\(2^{n-2}>0\). By connectedness the sign is positive everywhere.
+This proves \(\partial T_n=C_n\) with multiplicity one.
+
+\subsection*{Volume and distance to the hemisphere}
+
+At almost every parameter point Lemma~\ref{lem:warp}, divided by the
+length of a parameter increment and passed to the limit, gives
+\[
+ \md(\widetilde\varphi_i)_{x,w}(v,b)
+ \le\sqrt{s_0(w)^2\md(\varphi_i)_x(v)^2+\lambda(w)^2|b|^2}.
+\]
+The two metric differentials exist simultaneously by Fubini and
+metric differentiation. Lemma~\ref{lem:density} bounds the density
+for each of the three masses by
+\(s_0^2\lambda^l\sigma_\bullet(\md(\varphi_i)_x)\).
+Using disjoint input charts as above and \eqref{eq:mass} after
+pushforward gives \(\Mb(T_n)\le I_n\Mb(T_2)\), where
+\[
+ I_n=\int_{\Sph^{n-2}_+}s_0^2\dd\operatorname{Vol}_{n-2}
+   =\frac{\operatorname{Vol}_{n-2}(\Sph^{n-2})}{2(n-1)},
+ \qquad 2\pi I_n=W_n .
+\]
+Indeed the squared coordinates have equal integrals and sum to
+one, and the sphere volume formula with
+\(\Gamma(x+1)=x\Gamma(x)\) gives the last identity.
+
+For \(p=(X,Z)\in\Hem\), let \(p_s=(s_0X,s_\perp,s_0Z)\in\Sph^n_+\).
+Substitution gives
+\(\Sus_n(\Phi_0^{(2)}(p),s)=\Phi_0^{(n)}(p_s)\), and
+\[
+ \|\Sus_n(U,s)-\Phi_0^{(n)}(p_s)\|_\infty
+       \le s_0\|U-\Phi_0^{(2)}(p)\|_\infty.
+\]
+Together with the support property of the product this proves
+\eqref{eq:direct}. Heights become \(s_0Z\). As \(s_0\downarrow0\)
+even points above the pole approach the equator, so this argument
+gives no fixed rim collar in higher dimensions.
+
+\subsection*{The one-step homotopy}
+
+\begin{proof}[Proof of \eqref{eq:monotone}]
+For \(m\ge3\), \(J=[-\pi/2,\pi/2]\), use
+\(\Sigma_m:V_{m-1}\times J\to V_m\) given by
+\[
+ \Sigma_m(U,t)(\cos\phi\,\eta,\sin\phi)=
+ \arcsin\bigl(\cos t\cos\phi\sin U(\eta)+\sin t\sin\phi\bigr),
+ \qquad \eta\in\Sph^{m-2},\ \phi\in J .
+\]
+In \eqref{eq:dist} use the vectors
+\((\cos t\cos u,\cos t\sin u,\sin t)\) and
+\((0,\cos\phi,\sin\phi)\) on \(\Sph^2\). The same speed calculation
+gives global 1-Lipschitz continuity and the local upper bound
+\(dt^2+\cos^2t\,d_{V_{m-1}}^2\) for squared speeds.
+
+For any finite rational filling \(T\) of \(C_{m-1}\) let
+\(S=(\Sigma_m)_\#(T\times\curr J)\). The homotopy formula
+\eqref{eq:product} reads
+\[
+ \partial S=(\Sigma_m)_\#(C_{m-1}\times\curr J)
+ +(-1)^{m-1}\bigl(\Sigma_m(\cdot,\pi/2)_\#T
+                     -\Sigma_m(\cdot,-\pi/2)_\#T\bigr).
+\]
+Both end maps are constant. The first term is \(C_m\), since
+\((\xi,t)\mapsto(\cos t\,\xi,\sin t)\) covers the sphere off
+the two poles exactly once. At \((e_1,0)\) the positive sphere
+frame followed by \(\partial_t\) maps to
+\(e_2,\ldots,e_{m-1},e_m\), giving positive orientation.
+This also gives a boundary proof by iteration starting at \(C_2\).
+Successive latitudes parametrize the direct suspension off the
+collapsed faces, since each new latitude multiplies all previous
+coordinates by its cosine.
+
+By Lemma~\ref{lem:density} in the disjoint charts of \(T\),
+\[
+ \Mb(S)\le\Mb(T)\int_J\cos^{m-1}t\dd t
+             =\Mb(T)\frac{W_m}{W_{m-1}} .
+\]
+For the equality, slice the round hemisphere at latitude \(t\).
+The map \((X,Z)\mapsto(\cos t\,X,\sin t,\cos t\,Z)\) scales each
+of the \(m-1\) tangential directions by \(\cos t\), and the
+meridians have unit speed. Taking the infimum over \(T\) with
+\(m=n\) proves \eqref{eq:monotone}.
 \end{proof}
 
 \section{Consequences}\label{sec:consequences}
 
-\begin{cor}[The fixed collar]\label{cor:hull}
-The chains of Theorem~\ref{thm:main} may be retracted to
-\(E(\Gamma)\) with
+\paragraph{Retraction onto the injective hull.}
+Fix \(n\ge2\) and write \(X=\Sph^{n-1}\). In the Isbell--Dress
+model \cite{Isbell,Dress}, the points of \(E(X)\) are the functions
+with
 \[
- \partial T_\eps=j_\#\curr{\Gamma},\quad
- T_\eps\restr A_e=H_0\restr A_e,\quad
- h(\spt T_\eps,\Hem)=O(\eps),\quad
- \Mir(T_\eps)\le 2\pi-\tfrac{\pi}{2}\eps^2 .
+ f(x)=\sup_{y\in X}\{d(x,y)-f(y)\},
 \]
-Thus Question~1 of Z\"ust \cite{Z} has a negative answer even in
-the hull. In his Theorem~1.2 neither \(C=0\) nor an error of order
-strictly higher than two is possible in general.
-\end{cor}
+with the uniform metric. Such an \(f\) is \(1\)-Lipschitz. Since
+\(d(x,y)+d(y,-x)=\pi\), we have
+\[
+ d(x,y)-f(y)=\pi-d(y,-x)-f(y)\le\pi-f(-x),
+\]
+with equality at \(y=-x\). Thus for a \(1\)-Lipschitz function the
+extremality equation is equivalent to \(f(x)+f(-x)=\pi\).
+In the shifted coordinates \(u(y)=\pi/2-f(y)\) this gives
+\[
+ E(X)=\{u\in V_n:\Lip(u)\le1,\ u(-y)=-u(y)\text{ for all }y\in X\}.
+\]
+The distance functions become \(j_n(x)\). Every profile in
+\(\mathcal H_n\) is odd by \eqref{eq:profiles} and \(1\)-Lipschitz
+in \(y\) by the triangle inequality, so \(\mathcal H_n\subset E(X)\).
 
-\begin{proof}
-For \(u\in V\) set
+For \(u\in V_n\) define
 \[
-  Pu(a)=\inf_{b\in\Gamma}\{u(b)+d_\Gamma(a,b)\},\qquad
-  \rho(u)(a)=\tfrac12\big(Pu(a)-Pu(a+\pi)\big).
+ Pu(y)=\inf_{z\in X}\{u(z)+d(y,z)\},\qquad
+ \rho_n(u)(y)=\tfrac12\bigl(Pu(y)-Pu(-y)\bigr).
 \]
-The first operation produces a \(1\)-Lipschitz function of \(a\)
-and fixes all such functions. The second preserves this Lipschitz
-bound and enforces antipodal oddness. Both operations are nonexpanding
-in the uniform norm. Thus \(\rho:V\to E(\Gamma)\) is a \(1\)-Lipschitz
-retraction fixing \(\Hem\) pointwise. Put \(T_\eps=\rho_\# S_\eps\).
-This preserves the boundary and rational rectifiability and gives the
-claimed mass and directed distance bounds.
+The infimum gives a \(1\)-Lipschitz function and fixes every such
+function. Taking the odd part preserves this Lipschitz bound because
+the antipodal map is an isometry. Both operations are nonexpanding
+in the uniform norm. Hence \(\rho_n:V_n\to E(X)\) is a \(1\)-Lipschitz
+retraction fixing \(\mathcal H_n\) pointwise.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose \(T_2\) as in Propositions~\ref{prop:base} and~\ref{prop:savings}.
+For \(n\ge3\) take its direct suspension from
+Theorem~\ref{thm:monotone}. This gives \(\partial T_n=C_n\).
+By \eqref{eq:direct} the directed distance is at most \(C_k\eps\), and
+\[
+ \frac{\Mb(T_n)}{W_n}\le\frac{\Mir(T_n)}{W_n}
+ \le\frac{\Mir(T_2)}{2\pi}\le 1-0.362\,\eps^2
+\]
+for all five masses, by Proposition~\ref{prop:dom} in dimension \(n\).
+The cutoff and the admissible range of \(\eps\) were fixed in
+dimension two. In particular the distance constant and the smallness
+threshold are independent of \(n\).
+
+Applying \eqref{eq:direct} to each of the two masses in
+Proposition~\ref{prop:savings} gives, for every \(n\ge2\),
+\[
+ \frac{\mathbf M_{\mathrm{HT}}(T_n)}{W_n}
+ \le\frac{\mathbf M_{\mathrm{BH}}(T_n)}{W_n}
+ \le 1-1.907\,\eps^2 .
+\]
+Using only the round bound for the vertical disks gives
+\(1-1.540\,\eps^2\) in place of the last bound. Thus both the
+elliptical and the round disk estimates pass to every dimension.
+
+Pushforward by \(\rho_n\) preserves the boundary and cannot increase
+any mass or the distance to \(\mathcal H_n\). Evaluation on a countable
+dense subset of \(\Sph^{n-1}\) gives a linear isometry
+\(V_n\to\ell^\infty\), preserving all the estimates. Both maps take
+finite rational Lipschitz chains to chains of the same kind.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:local}]
+Write \(T_2=(\rho_2)_\# S_\eps\), where \(S_\eps\) is the chain in
+\(V_2\) just constructed. The boundary and distance assertions follow
+from the theorem, as does the stated mass bound since
+\(2\pi\cdot0.362>\pi/2\).
 
 To verify equality of the restrictions one must also exclude new
 contributions on the collar. For \(r<r_e\), the vanishing of \(k\)
 and \(q\) at \(r_e\) and their bounded first derivatives give
 \[
- \|\rho(\Phi(w,z))-\iota(w)\|_\infty
+ \|\rho_2(\Phi(w,z))-\iota(w)\|_\infty
  \le C_k\eps(r_e-r),\qquad |z|\le\eps k(r).
 \]
 The distance from \(\iota(w)\) to the collar equals
@@ -904,63 +1647,118 @@ total weight one, and the auxiliary patches have zero area. This
 proves the collar assertion, with fixed spherical width
 \(\pi/2-2\arctan r_e>0\).
 
-Finally, any lower bound \(2\pi-o(h^2)\) under these hypotheses
-would give a deficit \(o(\eps^2)\), contradicting the displayed
-estimate. This proves Corollary~\ref{cor:local}, with no conclusion
-against a positive constant times \(h^2\).
+These compactly supported real rectifiable currents answer
+Z\"ust's Question~1 \cite{Z} negatively. A lower bound
+\(2\pi-o(h^2)\) under the hypotheses of \cite[Theorem~1.2]{Z}
+would give a deficit \(o(\eps^2)\), contradicting the mass bound.
+This also rules out \(C=0\), leaving the \(Ch^2\) endpoint open.
 \end{proof}
 
-\begin{cor}[Calibrations and multiplicity]\label{cor:mult}
-In \(V\) or \(E(\Gamma)\), no linear calibration or Stokes inequality
-bounded in absolute value by \(\Mir\) on rational chains can certify
-the hemisphere value for \(j_\#\curr{\Gamma}\). There exist a positive
-integer \(N\) and an integral current \(I\) such that whenever
-\(m=aN+b\), \(a\ge1\), \(0\le b<N\) are integers,
+\begin{proof}[Proof of Corollary~\ref{cor:linear}]
+In any of the three spaces choose \(T_n\) supported in the prescribed
+neighborhood of \(\mathcal H_n\). For each of the five masses a
+functional \(\Lambda\) as in the statement would give
 \[
-  \partial(aI+bH_0)=m j_\#\curr{\Gamma},\qquad
-  \Mir(aI+bH_0)<2\pi m .
+ W_n=|\Lambda(H_n)|=|\Lambda(T_n)|\le\Mb(T_n)<W_n .
 \]
+For the Stokes argument \cite{HL}, even a sufficiently small open
+tube about \(\mathcal H_n\) admits a Lipschitz contraction. First
+interpolate linearly from \(u\) to its coordinatewise truncation to
+\([-\pi/2,\pi/2]\). Then apply, coordinatewise,
+\[
+              v\longmapsto\arcsin(\cos t\sin v),
+                     \qquad 0\le t\le\pi/2 .
+\]
+The latter map is \(1\)-Lipschitz in each variable by the spherical
+distance formula in Lemma~\ref{lem:warp}. It preserves oddness and
+maps the hemisphere into itself by replacing \(X\) in
+\eqref{eq:profiles} by \(\cos t\,X\). Both stages preserve the tube
+by nonexpansion and work also in the hull and in the evaluation
+coordinates of \(\ell^\infty\). The homotopy thus fills the cycle
+\(T_n-H_n\) inside the tube. Stokes' formula for a closed form gives
+the same value on the two chains, which the comass bound precludes.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:mult}]
+Fix one \(T_n\) and clear its denominators by \(N\ge1\).
+Each unweighted patch is integral, so \(I=NT_n\) is integral,
+\(\partial I=NC_n\) and \(\Mir(I)<NW_n\). For any \(m\ge N\)
+write \(m=aN+b\) with \(a\ge1\) and \(0\le b<N\).
+Then \(I_{n,m}=aI+bH_n\) has boundary \(mC_n\) and
+\[
+ \Mb(I_{n,m})\le\Mir(I_{n,m})\le a\Mir(I)+bW_n<mW_n .
+\]
+This works simultaneously for all five masses, with no parity
+restriction. The retraction and the linear isometry preserve
+integrality, so the same \(N\) works in all three spaces.
+\end{proof}
+
+Dividing by the boundary multiplicity gives rational coefficients.
+It supplies no Riemannian surface filling the circle once. Gromov's
+multiplicity-one Riemannian filling area conjecture remains open.
+
+\begin{cor}[Polygonal approximations of the circle]\label{cor:polygon}
+For the sampled polygons of Z\"ust
+\cite[Question~1.1, Propositions~4.1--4.2, Corollary~4.5]{Zpoly},
+there is a single \(\delta>0\) such that
+\(\operatorname{Fill}(S_k)\le2\pi-\delta\) for every \(k\ge2\).
+In particular the polygonal calibrations cannot give lower bounds
+arbitrarily close to \(2\pi\).
 \end{cor}
 
 \begin{proof}
-Write \(C=j_\#\curr{\Gamma}\). A functional \(\Lambda\) as in
-Corollary~\ref{cor:linear} would give
+Use \(\rho_k\) in this proof for Z\"ust's sampling map, with \(k\)
+the number of coordinates. For \(\alpha_j=e^{i\pi j/k}\), put
 \[
-       2\pi=|\Lambda(H_0)|=|\Lambda(T_\eps)|
-                     \le\Mir(T_\eps)<2\pi .
+ \rho_k(x)=\bigl(\pi/2-d(x,\alpha_j)\bigr)_{j=1}^k,\qquad
+ S_k=\rho_k(\Gamma),\qquad \Gamma_k=(\rho_k)_\#\curr{\Gamma}.
 \]
-The same contradiction holds in an arbitrarily small neighborhood
-of the hemisphere. This applies in particular to the calibration
-argument of integrating a form with a Stokes formula and a unit
-comass bound, in the spirit of Harvey and Lawson \cite{HL}.
-
-Fix one such \(T_\eps\), let \(N\) be its common denominator and set
-\(I=NT_\eps\). Each patch is an integral current before weighting,
-so \(I\) is integral, \(\partial I=NC\) and \(\Mir(I)<2\pi N\).
-Linearity of the boundary and
-\(\Mir(aI+bH_0)\le a\Mir(I)+2\pi b\) prove the assertion.
+Fix one \(T_2\) in \(V_2\) from Theorem~\ref{thm:main} and set
+\(\delta=2\pi-\Mir(T_2)>0\). The map \(\rho_k\circ j_2^{-1}\)
+on \(j_2(\Gamma)\) extends coordinatewise to the \(1\)-Lipschitz map
+\(F_k:V_2\to\ell_\infty^k\) given by \(F_k(u)_j=u(\alpha_j)\).
+The pushforward \((F_k)_\#T_2\) is a normal \(2\)-current, since
+it has finite mass and its boundary is the finite-mass cycle
+\((F_k)_\#C_2=\Gamma_k\). Thus by the definition of filling area
+in \cite[\S2.1]{Zpoly} and Proposition~\ref{prop:dom},
+\[
+ \begin{aligned}
+ \operatorname{Fill}(S_k)
+ &\le\mathbf M_{\mathrm{AK}}((F_k)_\# T_2)
+ \le\Mir((F_k)_\# T_2)\\
+ &\le\Mir(T_2)=2\pi-\delta .
+ \end{aligned}
+\]
+The retraction of \cite[Proposition~4.1]{Zpoly} takes this filling
+into the polygon's injective hull without increasing mass. Hence
+every lower bound from \cite[Proposition~4.2]{Zpoly} is at most
+\(2\pi-\delta\), answering Question~1.1 negatively.
 \end{proof}
-
-Euclidean division covers every \(m\ge N\), in particular every
-sufficiently large odd multiplicity. Dividing a current by its
-boundary multiplicity produces rational coefficients. It supplies
-no Riemannian surface filling the circle once. Gromov's
-multiplicity-one Riemannian filling area conjecture remains open.
 
 \paragraph{Scope of the computations.}
 The accompanying \texttt{verify.py} checks the differential at
-Gaussian-rational frames, the transport algebra, the boundary of
-sample chains and the strict comparison of constants by exact
-arithmetic. It also computes the inscribed ellipse for finite sets
-of rows. High-precision tests integrate \(G'\) and differentiate
-the original profiles at selected points. The uniform row bounds,
-the continuum ellipse estimate and the passage to finite chains are
-analytic. The proof uses no numerical approximation.
+Gaussian-rational frames, the transport identities, phase matching,
+sample chain boundaries and finite John ellipses by exact arithmetic.
+Rational bounds for \(\ln 2\) and \(\sqrt{13}\) certify the three
+strict coefficient comparisons. High-precision tests integrate
+\(G'\), differentiate the original profiles at selected points and
+evaluate the cutoff budget. The script checks the volume recursion
+for \(3\le n\le30\), the stereographic integral, orientation and
+boundary formulas for \(3\le n\le8\), and the speed ratio at the
+arcsine singularity using 50-digit arithmetic. It tests the five
+densities on planar and spatial polytopes and the determinant in
+the hexagon example. Fourier differentiation with nonzero \(q_a\)
+tests the horizontal Holmes--Thompson and Busemann--Hausdorff
+coefficients, and quadrature checks \eqref{eq:log}. The uniform
+estimates, the passage to finite chains and the assertions in
+arbitrary dimension are proved analytically.
 
 \section*{Author Contributions and Use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
 
 \bibitem{AK}
 L.~Ambrosio and B.~Kirchheim,
@@ -973,12 +1771,28 @@ V.~Bangert, C.~Croke, S.~V.~Ivanov and M.~G.~Katz,
 real hyperelliptic surfaces},
 \emph{Geom. Funct. Anal.} \textbf{15} (2005), no.~3, 577--597.
 
+\bibitem{BI}
+D.~Burago and S.~Ivanov,
+\doi{10.2307/3597285}{On asymptotic volume of Finsler tori, minimal
+surfaces in normed spaces, and symplectic filling volume},
+\emph{Ann. of Math.} (2) \textbf{156} (2002), no.~3, 891--914.
+
+\bibitem{CLZ}
+L.~Chen, X.~Li and Y.~Zhong,
+A Fourier approach to Gromov's filling area conjecture,
+preprint (2026), \arxiv{2609.08251}.
+
 \bibitem{Dress}
 A.~W.~M.~Dress,
 \doi{10.1016/0001-8708(84)90029-X}{Trees, tight extensions of metric
 spaces, and the cohomological dimension of certain groups: A note on
 combinatorial properties of metric spaces},
 \emph{Adv. Math.} \textbf{53} (1984), no.~3, 321--402.
+
+\bibitem{Elliott}
+R.~Elliott,
+\href{https://hexagonmath.org/2611.01488}{Signed coarea bounds for
+Gromov's filling area conjecture}, Hexagon 2611.01488 (2026).
 
 \bibitem{G}
 M.~Gromov,
@@ -1005,11 +1819,27 @@ S.~V.~Ivanov,
 \doi{10.1134/S0081543811040079}{Filling minimality of Finslerian 2-discs},
 \emph{Proc. Steklov Inst. Math.} \textbf{273} (2011), no.~1, 176--190.
 
+\bibitem{Kir}
+B.~Kirchheim,
+\doi{10.1090/S0002-9939-1994-1189747-7}{Rectifiable metric spaces:
+local structure and regularity of the Hausdorff measure},
+\emph{Proc. Amer. Math. Soc.} \textbf{121} (1994), no.~1, 113--123.
+
 \bibitem{Pu}
 P.~M.~Pu,
 \doi{10.2140/pjm.1952.2.55}{Some inequalities in certain nonorientable
 Riemannian manifolds},
 \emph{Pacific J. Math.} \textbf{2} (1952), no.~1, 55--71.
+
+\bibitem{Pairs}
+\href{https://github.com/qft98romanov-hash/gromov-filling-area}{Gromov's
+circle filling area conjecture}, proof and certificates for the
+192-pair estimate, 1 December 2026.
+
+\bibitem{Tang}
+Q.~Tang,
+\href{https://hexagonmath.org/2611.00218}{A lower bound for the
+filling area of the circle}, Hexagon 2611.00218 (2026).
 
 \bibitem{Z}
 R.~Z\"ust,

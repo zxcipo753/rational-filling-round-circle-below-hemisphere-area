@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it using the metadata below."
 type: article
-title: "A Rational Filling of the Round Circle Below the Area of the Hemisphere"
+title: "Rational Fillings of Round Spheres Below Hemisphere Volume in All Dimensions"
 authors:
   - family-names: Peng
     given-names: Qian
@@ -10,7 +10,7 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.1.0"
+version: "2.0.0"
 date-released: "2026-12-15"
 doi: "10.5281/zenodo.25222874"
 repository-code: "https://github.com/zxcipo753/rational-filling-round-circle-below-hemisphere-area"
@@ -18,8 +18,17 @@ url: "https://github.com/zxcipo753/rational-filling-round-circle-below-hemispher
 license: CC-BY-4.0
 keywords:
   - Gromov filling area conjecture
-  - inscribed Riemannian area
+  - rational filling volume
+  - round spheres
+  - spherical suspension
   - metric currents
-  - injective hull
-  - rational chains
+  - rational Lipschitz chains
+  - injective hulls
+  - inscribed Riemannian volume
+  - Busemann-Hausdorff volume
+  - Holmes-Thompson volume
+  - Ambrosio-Kirchheim mass
+  - Gromov mass*
+  - Federer-Fleming mass
   - calibrations
+  - polygonal approximations

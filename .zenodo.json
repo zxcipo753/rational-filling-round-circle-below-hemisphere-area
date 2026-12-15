@@ -1,9 +1,9 @@
 {
-  "title": "A Rational Filling of the Round Circle Below the Area of the Hemisphere",
+  "title": "Rational Fillings of Round Spheres Below Hemisphere Volume in All Dimensions",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-15",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "language": "eng",
   "access_right": "open",
   "license": "cc-by-4.0",
@@ -17,13 +17,22 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We construct an isometric embedding j of the intrinsic unit circle Gamma of length 2pi into V = C(Gamma, R) (with the uniform norm) and a finite rational Lipschitz two-chain T in V with boundary j_#[[Gamma]] and inscribed Riemannian mass M_ir(T) < 2pi. This gives a negative answer to Question 1 of R. Zust (Calc. Var. Partial Differential Equations 64 (2025), Art. 297, arXiv:2104.04498). Retracting by a 1-Lipschitz map onto the injective hull E(Gamma) yields rational rectifiable currents agreeing with the hemisphere on a fixed rim collar, within Hausdorff distance O(epsilon) of the hemisphere, while saving at least c*epsilon^2 in inscribed Riemannian mass. Consequently, no linear calibration or Stokes inequality bounded in absolute value by M_ir can certify the hemisphere area 2pi, and the error exponent xi < 2 in Zust's Theorem 1.2 cannot be strengthened to C = 0 or o(h^2). Clearing denominators gives an integral filling of m*j_#[[Gamma]] of mass strictly below 2pi*m for every sufficiently large integer m (including odd m), while Gromov's multiplicity-one Riemannian filling area conjecture remains open.",
+  "description": "<p>For every n ≥ 2, the intrinsic unit sphere of dimension n − 1 bounds a finite rational Lipschitz n-chain of mass strictly below the volume of the round hemisphere. The same chain works for inscribed Riemannian, Busemann–Hausdorff, Holmes–Thompson, Gromov mass<sup>*</sup> (Ambrosio–Kirchheim) and Federer–Fleming volume. Its support can lie arbitrarily close to the hemisphere in the injective hull of the sphere.</p><p>Spherical suspension makes the normalized rational filling volume nonincreasing in dimension for the first three masses. A hexagon shows why the analogous product estimate fails for mass<sup>*</sup>. For small ε the normalized mass is at most 1 − 0.362 ε² for all five masses. For Holmes–Thompson and Busemann–Hausdorff volume, angular averaging gives an additional horizontal saving of 8 ln 2 − 4 before cutoff errors. The resulting normalized bounds are 1 − 1.540 ε² with a round disk estimate and 1 − 1.907 ε² with an ellipse estimate.</p><p>In dimension two, the fillings agree with the hemisphere on a fixed rim collar and give a uniform upper bound strictly below 2π for the filling areas of all sampled polygons. These results answer Züst’s 2025 Question 1 and October 2026 Question 1.1 negatively. In every dimension the construction rules out linear calibrations of the hemisphere and gives integral improvements at all sufficiently large multiplicities, including odd ones. The multiplicity-one Riemannian filling area conjecture remains open.</p>",
   "keywords": [
     "Gromov filling area conjecture",
-    "inscribed Riemannian area",
+    "rational filling volume",
+    "round spheres",
+    "spherical suspension",
     "metric currents",
-    "injective hull",
-    "rational chains",
-    "calibrations"
+    "rational Lipschitz chains",
+    "injective hulls",
+    "inscribed Riemannian volume",
+    "Busemann-Hausdorff volume",
+    "Holmes-Thompson volume",
+    "Ambrosio-Kirchheim mass",
+    "Gromov mass*",
+    "Federer-Fleming mass",
+    "calibrations",
+    "polygonal approximations"
   ]
 }

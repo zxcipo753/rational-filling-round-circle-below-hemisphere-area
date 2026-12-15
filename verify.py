@@ -1,18 +1,23 @@
-"""Finite checks for A Rational Filling of the Round Circle Below the Area
-of the Hemisphere. Run with Python 3 and mpmath.
+"""Finite checks for Rational Fillings of Round Spheres Below Hemisphere
+Volume in All Dimensions. Requires Python 3, mpmath, NumPy and SciPy.
 
-Sections 1-5: exact arithmetic at rational frames and on finite chains.
-Sections 3 and 6: numerical quadrature and differentiation, followed by
-an exact comparison of the upper bound with -181/500. Uniform estimates
-and passage from prescribed planes to finite chains are proved in the text.
+The frame identities, finite chain and ellipse calculations, and strict
+coefficient comparisons use rational arithmetic. Quadrature, differentiation,
+suspension, polytope and Fourier tests give independent numerical checks.
+The uniform estimates and limiting arguments are analytic.
 """
 
+import math
 from collections import defaultdict
 from fractions import Fraction as Q
+from itertools import combinations
 from random import Random
 from time import perf_counter
 
 import mpmath as mp
+import numpy as np
+from scipy.optimize import minimize
+from scipy.spatial import ConvexHull
 
 
 def require(ok, why):
@@ -528,6 +533,328 @@ def check_budget(integrate):
     return bound
 
 
+def check_base_2d_identities():
+    """Exercise a second set of rational frames with the same exact tests."""
+    rng = Random(20261215)
+    count = 0
+    for j in range(1, 9):
+        for m in range(1, 5):
+            for zeta in (C(1), I, -I, unit(3, 5), unit(-5, 3)):
+                for xi in (C(1), I, C(Q(2, 7), Q(-5, 11))):
+                    r = Q(2**j-1, 2**j)
+                    u = unit(rng.randrange(-15, 16), 11)
+                    k = Q(rng.randrange(1, 9), 8)
+                    kp = -Q(rng.randrange(0, 60), m)
+                    derivative_row(r, zeta, u, k, kp, Q(1, 2**(j+10)), xi)
+                    count += 1
+    return count
+
+
+def check_savings():
+    """Certify the three strict margins of Proposition 7.2 over Q."""
+    delta = Q(1, 10**6)
+    cost_h = 200*(16*delta+4*delta)+16*delta
+    cost_v = 8*72*delta
+    a, b = cost_h+cost_v, 16*delta**2
+    require(a == 4592*delta, "total cutoff cost")
+    require(22-a > Q(2199, 100) and (22-a)**2 > 36*13+15, "base margin")
+
+    # log(2) = 2 atanh(1/3). Every omitted term is positive.
+    partial = 2*sum(Q(1, (2*j+1)*3**(2*j+1)) for j in range(6))
+    ln_lo = Q(693147, 10**6)
+    root_lo, root_hi = Q(360555, 10**5), Q(3605552, 10**6)
+    require(partial > ln_lo and root_lo**2 < 13 < root_hi**2, "constant bounds")
+    ir_lo, ir_hi = 22-6*root_hi-a, 22-6*root_lo-a
+    round_lo = 8*ln_lo-4-a-b
+    ellipse_lo = 8*ln_lo+18-6*root_hi-a-b
+    require(Q(362, 1000) < ir_lo < ir_hi < Q(363, 1000), "ir coefficient")
+    require(round_lo > Q(1540, 1000), "round HT/BH coefficient")
+    require(ellipse_lo > Q(1907, 1000) > Q(52, 10)*ir_hi, "elliptical HT/BH coefficient")
+
+    # Compute the coefficients independently for display at high precision.
+    ln2 = mp.log(2)
+    require(ln2 > mp.mpf("0.693147"), "logarithm comparison")
+    ir = 22-6*mp.sqrt(13)-mp.mpf(a.numerator)/a.denominator
+    loss = mp.mpf((a+b).numerator)/(a+b).denominator
+    disk = 8*ln2-4-loss
+    ellipse = 8*ln2+18-6*mp.sqrt(13)-loss
+    require(ir > mp.mpf("0.362") and disk > mp.mpf("1.540")
+            and ellipse > mp.mpf("1.907"), "numerical coefficients")
+    print("Strict savings passed (ir, HT/BH round, HT/BH elliptical):",
+          ", ".join(mp.nstr(c, 12) for c in (ir, disk, ellipse)))
+
+
+def hemisphere_volume(n):
+    s = mp.mpf(n+1)/2
+    return mp.pi**s/mp.gamma(s)
+
+
+def check_spherical_suspension():
+    """Test direct suspension and successive latitude integrals."""
+    rng = np.random.default_rng(20261215)
+    for n in range(3, 31):
+        volume = hemisphere_volume(n)
+        integral = hemisphere_volume(n-2)/(n-1)
+        require(abs(2*mp.pi*integral/volume-1) < mp.mpf("1e-45"),
+                f"direct volume identity at n={n}")
+        latitude = 2*mp.quad(lambda t: mp.cos(t)**(n-1), [0, mp.pi/2])
+        require(abs(hemisphere_volume(n-1)*latitude/volume-1) < mp.mpf("1e-45"),
+                f"one-step volume recursion at n={n}")
+
+    for n in range(3, 9):
+        m = n-2
+        radial = mp.quad(lambda r: ((1-r**2)/(1+r**2))**2
+                         * (2/(1+r**2))**m * r**(m-1), [0, 1])
+        integral = 2*hemisphere_volume(m-1)*radial
+        require(abs(2*mp.pi*integral/hemisphere_volume(n)-1) < mp.mpf("1e-30"),
+                f"stereographic integral at n={n}")
+        for _ in range(20):
+            chi = rng.uniform(0, 2*math.pi)
+            xi = np.array([math.cos(chi), math.sin(chi)])
+            dxi = np.array([-xi[1], xi[0]])
+            w = rng.normal(size=m)
+            w = w/np.linalg.norm(w)*rng.uniform(0.05, 0.9)
+            r2 = float(w @ w)
+            scale = 2/(1+r2)
+            s0, sp = (1-r2)/(1+r2), scale*w
+            p = np.r_[s0*xi, sp]
+            require(abs(np.linalg.norm(p)-1) < 1e-14, "sphere parametrization")
+            require(np.linalg.norm(sp/(1+s0)-w) < 1e-14, "inverse chart")
+
+            # Oriented frame [outward normal, angular tangent, w tangents].
+            ds0 = -scale**2*w
+            dsp = scale*np.eye(m)-scale**2*np.outer(w, w)
+            jac = np.vstack((np.outer(xi, ds0), dsp))
+            frame = np.column_stack((p, np.r_[s0*dxi, np.zeros(m)], jac))
+            det = float(np.linalg.det(frame))
+            require(det > 0 and abs(det/(s0*scale**m)-1) < 1e-13,
+                    f"orientation and Jacobian at n={n}")
+
+            y = rng.normal(size=n)
+            y /= np.linalg.norm(y)
+            r_par = np.linalg.norm(y[:2])
+            eta = y[:2]/r_par if r_par else xi
+            u = math.asin(np.clip(xi @ eta, -1., 1.))
+            arg = s0*r_par*math.sin(u)+sp @ y[2:]
+            lhs = math.asin(np.clip(arg, -1., 1.))
+            rhs = math.asin(np.clip(p @ y, -1., 1.))
+            require(abs(lhs-rhs) < 1e-13, "boundary suspension identity")
+            lift = np.r_[s0*math.cos(u), s0*math.sin(u), sp]
+            target = np.r_[0., r_par, y[2:]]
+            distance = math.acos(np.clip(lift @ target, -1., 1.))
+            require(abs(lhs+distance-math.pi/2) < 1e-13, "spherical distance identity")
+
+        edge = rng.normal(size=m)
+        edge /= np.linalg.norm(edge)
+        r2 = edge @ edge
+        require(abs((1-r2)/(1+r2)) < 1e-14, "profile coefficient on collapsed face")
+        require(np.linalg.norm(2*edge/(1+r2)-edge) < 1e-14, "collapsed face image")
+
+    print("Suspension volumes passed (n=3..30), as did stereographic integrals, "
+          "orientation and boundary tests (n=3..8).")
+    check_singular_speed(rng)
+
+
+def check_singular_speed(rng):
+    """Force the arcsine argument to reach one, then step along a geodesic."""
+    ratios = []
+    h = mp.mpf("1e-14")
+    for n in range(3, 7):
+        for _ in range(15):
+            v = rng.normal(size=n-1)
+            v /= np.linalg.norm(v)
+            v[0] = abs(v[0])+0.05
+            v /= np.linalg.norm(v)
+            s = [mp.mpf(float(x)) for x in v]
+            norm = mp.sqrt(mp.fsum(x*x for x in s))
+            s = [x/norm for x in s]
+            raw = [mp.mpf(float(x)) for x in rng.normal(size=n-1)]
+            dot = mp.fdot(raw, s)
+            w = [x-dot*y for x, y in zip(raw, s)]
+            speed = mp.sqrt(mp.fdot(w, w))
+            step = [mp.cos(h*speed)*x+mp.sin(h*speed)*y/speed
+                    for x, y in zip(s, w)]
+            du = mp.mpf(float(rng.normal()))
+            arg = step[0]*s[0]*mp.sin(mp.pi/2+h*du)+mp.fdot(step[1:], s[1:])
+            warped = mp.sqrt(speed**2+(s[0]*du)**2)
+            ratio = abs(mp.pi/2-mp.asin(arg))/(h*warped)
+            require(abs(ratio-1) < mp.mpf("1e-10"), f"singular speed at n={n}")
+            ratios.append(ratio)
+    print("Singular speed passed (50-digit arithmetic, n=3..6). Maximum ratio:",
+          mp.nstr(max(ratios), 19))
+
+
+def max_det(vertices):
+    """A multilinear determinant attains its maximum modulus at vertices."""
+    d = vertices.shape[1]
+    frames = list(combinations(range(len(vertices)), d))
+    return float(np.max(np.abs(np.linalg.det(vertices[frames]))))
+
+
+def polytope_densities(rows):
+    """Estimate the five densities for the norm max_i |rows[i] . v|."""
+    d = rows.shape[1]
+    omega = math.pi if d == 2 else 4*math.pi/3
+    polar = ConvexHull(np.vstack((rows, -rows)))
+    dual = polar.points[polar.vertices]
+    # Each supporting plane a.x + b = 0 of the polar gives a vertex -a/b.
+    faces = polar.equations
+    primal = ConvexHull(-faces[:, :d]/faces[:, d:])
+    vertices = primal.points[primal.vertices]
+
+    # Scale a determinant-one ellipsoid L until it touches a constraint.
+    # Numerical minimization is only a check of the analytic comparison.
+    def objective(params):
+        if d == 2:
+            t, s = params
+            L = np.array([[math.exp(t), 0.], [s, math.exp(-t)]])
+        else:
+            t, u, a, b, c = params
+            L = np.array([[math.exp(t), 0., 0.], [a, math.exp(u), 0.],
+                          [b, c, math.exp(-t-u)]])
+        squared = np.einsum("ij,jk,ik->i", dual, L @ L.T, dual)
+        return float(np.max(squared))**(d/2)
+
+    if d == 2:
+        starts = [(0., 0.), (0.3, 0.2), (-0.3, -0.2), (0., 0.5)]
+        tol, limit = 1e-11, 5000
+    else:
+        starts = [np.zeros(5)]
+        tol, limit = 1e-8, 8000
+    results = [minimize(objective, start, method="Nelder-Mead",
+                        options={"xatol": tol, "fatol": tol, "maxiter": limit})
+               for start in starts]
+    require(all(res.success for res in results), "ellipsoid minimization")
+    return dict(HT=polar.volume/omega, BH=omega/primal.volume,
+                mstar=max_det(dual), FF=1/max_det(vertices),
+                ir=min(res.fun for res in results))
+
+
+def check_body(rows):
+    values = polytope_densities(rows)
+    require(0 < values["HT"] <= values["BH"]+1e-5, f"HT vs BH: {values}")
+    for name in ("BH", "mstar", "FF"):
+        require(0 < values[name] <= values["ir"]+1e-4, f"{name} vs ir: {values}")
+    return values
+
+
+def check_2d_mass_ordering():
+    square = check_body(np.eye(2))
+    diamond = check_body(np.array([[1., 1.], [1., -1.]]))
+    for body, scale in ((square, 1.), (diamond, 2.)):
+        expected = dict(HT=2/math.pi, BH=math.pi/4, mstar=1., FF=0.5, ir=1.)
+        for key, value in expected.items():
+            require(abs(body[key]-scale*value) < 1e-8, f"square/diamond {key}")
+    rng = np.random.default_rng(271828)
+    for _ in range(20):
+        check_body(rng.normal(size=(7, 2)))
+
+
+def check_3d_mass_ordering():
+    cube = check_body(np.eye(3))
+    omega = 4*math.pi/3
+    expected = dict(HT=(4/3)/omega, BH=omega/8, mstar=1., FF=0.25, ir=1.)
+    for key, value in expected.items():
+        require(abs(cube[key]-value) < 1e-6, f"cube {key}")
+    octa = check_body(np.array([[1., 1., 1.], [1., 1., -1.],
+                                [1., -1., 1.], [1., -1., -1.]]))
+    require(abs(octa["ir"]-3**1.5) < 1e-4, "octahedron ir")
+    require(abs(octa["mstar"]-4) < 1e-6, "octahedron m*")
+    require(octa["HT"] <= octa["BH"] and
+            max(octa["BH"], octa["mstar"], octa["FF"]) <= octa["ir"]+1e-5,
+            "octahedron mass ordering")
+    # The polar of the rhombic dodecahedron is a cuboctahedron.
+    check_body(np.array([[1., 1., 0.], [1., -1., 0.], [1., 0., 1.],
+                         [1., 0., -1.], [0., 1., 1.], [0., 1., -1.]]))
+    rng = np.random.default_rng(314159)
+    for _ in range(20):
+        check_body(rng.normal(size=(7, 3)))
+    print("Five-mass comparisons passed on canonical bodies and 20 random "
+          "polytopes in each of dimensions 2 and 3.")
+
+
+def check_hexagon():
+    """Compare the planar optimum to a feasible suspended frame."""
+    angles = np.arange(6)*math.pi/3
+    rows = (2/math.sqrt(3))*np.column_stack((np.cos(angles), np.sin(angles)))
+    body = check_body(rows)
+    frame = np.column_stack((math.sqrt(2/3)*rows[::2], np.ones(3)/math.sqrt(3)))
+    det = abs(float(np.linalg.det(frame)))
+    require(abs(body["mstar"]-2/math.sqrt(3)) < 1e-12, "hexagon m*")
+    require(abs(body["ir"]-4/3) < 1e-10, "hexagon ir")
+    require(abs(det-4/3) < 1e-12 and det > body["mstar"]+0.17, "suspended frame")
+
+    # Also test exactly. The vertices are (a/sqrt(3), b) for these pairs.
+    pairs = [(2, 0), (1, 1), (-1, 1), (-2, 0), (-1, -1), (1, -1)]
+    minors = [abs(a*d-b*c) for (a, b), (c, d) in combinations(pairs, 2)]
+    planar_sq = Q(max(minors)**2, 3)
+    # In the lifted frame of alternate vertices the column factors are
+    # sqrt(2)/3, sqrt(2/3), 1/sqrt(3), with product 2/9.
+    (a, b), (c, d), (e, f) = pairs[::2]
+    lifted = Q(2, 9)*abs((c-a)*(f-b)-(e-a)*(d-b))
+    require(planar_sq == Q(4, 3) < lifted**2 and lifted == Q(4, 3),
+            "exact hexagon determinants")
+    print("Hexagon passed: planar mass* = 2/sqrt(3), suspended determinant = 4/3.")
+
+
+def check_horizontal_ht_bh():
+    """Compare spectral areas to the predicted coefficient with nonzero q_a."""
+    extra = mp.quad(lambda r: density(r)*2*(1-r**4), [0, 1])
+    require(abs(extra-(8*mp.log(2)-4)) < mp.mpf("1e-45"), "horizontal integral")
+    c_G, eps, size = 0.25, 1e-4, 2048
+    zeta = np.exp(2j*math.pi*np.arange(size)/size)
+    freq = np.fft.rfftfreq(size, d=1/size)
+
+    def differentiate(values):
+        return np.fft.irfft(1j*freq*np.fft.rfft(values), n=size)
+
+    def correction(w):
+        # G(Z) = c_G/Z. Use t_a = dZ(E_a) directly for the finite difference.
+        Z = (1-abs(w)**2)/(1+abs(w)**2)
+        X = 2*(zeta*w).real/(1+abs(w)**2)
+        t = -X*Z/np.sqrt(1-X**2)
+        return (c_G/Z)*t/(Z**2+t**2)
+
+    for r in (0.3, 0.6, 0.8):
+        p = 1+r*r
+        Z = (1-r*r)/p
+        b0, B = -c_G/Z**2, 2*r*p
+        z = eps*np.exp(0.73j)
+        h = zeta**2-r*r
+        H = z*h
+        den = 1-r*H
+        F = (r+H)/den
+        arg = 2*(zeta*F).real/(1+abs(F)**2)
+        step = 1e-7
+        rows = []
+        for xi in (0.5, 0.5j):
+            dw = p*xi
+            dz = r*(xi-xi.conjugate())*z
+            dH = dz*h-2*r*z*dw.conjugate()
+            dF = (dw+dH+F*(dw.conjugate()*H+r*dH))/den
+            da = 2*((zeta*dF).real-arg*(F.conjugate()*dF).real)/(1+abs(F)**2)
+            dq = (correction(r+step*dw)-correction(r-step*dw))/(2*step)
+            rows.append(da/np.sqrt(1-arg**2)+eps**2*dq)
+
+        # The row curve bounds the polar ball. Its tangent determines the
+        # dual point (dy, -dx)/det(row, tangent) on the primal boundary.
+        x, y = rows
+        dx, dy = differentiate(x), differentiate(y)
+        cross = x*dy-y*dx
+        curvature = dx*differentiate(dy)-dy*differentiate(dx)
+        require(np.all(cross < 0) and np.all(curvature < 0), "oriented convex row curve")
+        ht = abs(np.mean(cross))
+        vx, vy = dy/cross, -dx/cross
+        bh = 1/abs(np.mean(vx*differentiate(vy)-vy*differentiate(vx)))
+        predicted = 2*b0-B**2-2*(1-r**4)
+        for name, sigma in (("HT", ht), ("BH", bh)):
+            observed = (sigma-1)/eps**2
+            require(abs(observed-predicted) < 5e-3,
+                    f"{name} coefficient at r={r}: {observed} vs {predicted}")
+    print("FFT checks passed for HT and BH with nonzero q_a. "
+          "Extra horizontal integral = 8 ln(2) - 4 =", mp.nstr(extra, 12))
+
+
 def main():
     start = perf_counter()
     frames = samples()
@@ -547,6 +874,14 @@ def main():
         print(f"Corrected raw profile passed ({count} rows, L0=10 and 80).")
         print("Section 6 upper bound at L0=10^6:",
               mp.nstr(check_budget(integrate), 12), "< -0.362 (exact comparison)")
+    print(f"Additional exact frame tests passed ({check_base_2d_identities()} frames).")
+    with mp.workdps(50):
+        check_savings()
+        check_spherical_suspension()
+        check_2d_mass_ordering()
+        check_3d_mass_ordering()
+        check_hexagon()
+        check_horizontal_ht_bh()
     print(f"All checks passed in {perf_counter()-start:.2f} s.")
 
 
