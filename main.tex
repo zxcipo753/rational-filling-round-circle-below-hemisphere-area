@@ -281,6 +281,11 @@ The term \(f\) will cancel the first-order change due to the denominator
 in \eqref{eq:map}. The term involving \(g\) puts the remaining
 first-order error perpendicular to the unperturbed row. At \(k=0\)
 use \(z=0\). Only \(k\omega\) occurs in the derivatives of the profile.
+All pointwise differential statements below concern the open hemisphere
+($r<1$). At the pole we use a fixed Cartesian frame, and the untouched
+rim collar is measured directly by the spherical isometry (the rim itself
+has zero parameter area, while its Lipschitz trace supplies the required
+boundary).
 
 \subsection*{The exact differential}
 
@@ -316,7 +321,8 @@ Define the real-linear map
 \]
 
 \begin{lemma}\label{lem:differential}
-On the prescribed planes the coordinate differential satisfies
+At each \(w\in\D\) (\(r<1\)), the coordinate differential on the
+prescribed planes satisfies
 \begin{equation}\label{eq:diff}
  \frac{d\Pp_a}{2}
   =\frac{\re\{\Theta[
@@ -364,7 +370,8 @@ Constants denoted by \(O_k(\,\cdot\,)\) may depend on these fixed cutoff
 data. They are uniform in the point, the phase and the label.
 
 \begin{lemma}\label{lem:quadratic}
-For sufficiently small positive \(\eps\), in the metric \(2|L\xi|\),
+For sufficiently small positive \(\eps\) and every \(w\in\D\)
+(\(r<1\)), we have in the metric \(2|L\xi|\)
 \begin{equation}\label{eq:quad}
  \|d\Pp_a\|_{2|L\xi|,*}^2
  \le 1+2\eps^2 R(w,E_a)+O_k(\eps^3),\qquad
@@ -477,8 +484,8 @@ is smooth at the pole and
 All these regularity statements hold jointly with the label.
 
 \begin{prop}\label{prop:sheets}
-The row norms of \(\Phi=\Pp+\eps^2 q\) on the prescribed planes
-are at most one for the metric
+At each \(w\in\D\) (\(r<1\)), the row norms of \(\Phi=\Pp+\eps^2 q\)
+on the prescribed planes are at most one for the metric
 \begin{equation}\label{eq:metric}
             2\bigl(1+\eps^2 b_0+C_k\eps^3\bigr)|L\xi|
 \end{equation}

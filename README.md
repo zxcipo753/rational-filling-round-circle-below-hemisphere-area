@@ -1,7 +1,8 @@
 # A Rational Filling of the Round Circle Below the Area of the Hemisphere
 
 **Authors:** Qian Peng (corresponding author: `qianpeng@student.unimelb.edu.au`), Peiwei Wu  
-**Version:** `1.0.0` (December 15, 2026)
+**Version:** `1.1.0` (December 15, 2026)  
+**DOI:** `10.5281/zenodo.25222874` (all versions)
 
 ## Abstract
 
