@@ -1,0 +1,29 @@
+{
+  "title": "A Rational Filling of the Round Circle Below the Area of the Hemisphere",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-15",
+  "version": "1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We construct an isometric embedding j of the intrinsic unit circle Gamma of length 2pi into V = C(Gamma, R) (with the uniform norm) and a finite rational Lipschitz two-chain T in V with boundary j_#[[Gamma]] and inscribed Riemannian mass M_ir(T) < 2pi. This gives a negative answer to Question 1 of R. Zust (Calc. Var. Partial Differential Equations 64 (2025), Art. 297, arXiv:2104.04498). Retracting by a 1-Lipschitz map onto the injective hull E(Gamma) yields rational rectifiable currents agreeing with the hemisphere on a fixed rim collar, within Hausdorff distance O(epsilon) of the hemisphere, while saving at least c*epsilon^2 in inscribed Riemannian mass. Consequently, no linear calibration or Stokes inequality bounded in absolute value by M_ir can certify the hemisphere area 2pi, and the error exponent xi < 2 in Zust's Theorem 1.2 cannot be strengthened to C = 0 or o(h^2). Clearing denominators gives an integral filling of m*j_#[[Gamma]] of mass strictly below 2pi*m for every sufficiently large integer m (including odd m), while Gromov's multiplicity-one Riemannian filling area conjecture remains open.",
+  "keywords": [
+    "Gromov filling area conjecture",
+    "inscribed Riemannian area",
+    "metric currents",
+    "injective hull",
+    "rational chains",
+    "calibrations"
+  ]
+}

@@ -1,0 +1,1019 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=425pt,textheight=672pt,centering]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{26,66,103}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A Rational Filling of the Round Circle Below the Area of the Hemisphere},
+  pdfauthor={Qian Peng and Peiwei Wu}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{cor}[lemma]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Hem}{\mathbb S^2_+}
+\newcommand{\Mir}{\mathbf M_{\mathrm{ir}}}
+\newcommand{\Jir}{\mathbf J_{\mathrm{ir}}}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\curr}[1]{[\![#1]\!]}
+\newcommand{\eps}{\epsilon}
+\newcommand{\restr}{\mathbin{\llcorner}}
+\newcommand{\dd}{\,d}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\md}{\operatorname{md}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{A Rational Filling of the Round Circle Below the Area of the Hemisphere}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 15, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The intrinsic circle of length \(2\pi\) bounds a finite rational Lipschitz
+two-chain of inscribed Riemannian mass strictly less than \(2\pi\).
+This answers a question of Z\"ust about real rectifiable currents.
+In the injective hull of the circle the fillings can agree with the
+hemisphere on a fixed boundary collar and lie within \(O(\eps)\) of it
+while saving at least \(c\eps^2\) in mass. We construct the chains by
+varying the phase of a family of distance profiles on successive annuli.
+An elliptic estimate for the disks needed to change the angular slope
+makes their cost strictly smaller than the gain on the annuli.
+The construction leaves open Gromov's conjecture for Riemannian
+surfaces with one boundary circle.
+\end{abstract}
+
+\section*{Introduction}
+
+Let \(\Gamma\) be the positively oriented unit circle with its shorter-arc
+distance. The round hemisphere \(\Hem\) fills \(\Gamma\) with area
+\(2\pi\), preserving all distances between boundary points. Gromov
+\cite[\S2.2 and pp.~59--60]{G} asked whether every compact orientable
+Riemannian surface inducing this distance on its boundary has area at
+least \(2\pi\). For a disk, identifying antipodal boundary points gives
+the bound by Pu's inequality \cite{Pu}. Ivanov \cite{IvD} established
+filling minimality results for Finsler disks, and Bangert, Croke,
+Ivanov and Katz \cite{BCIK} proved the conjectured inequality in
+genus one.
+
+A calibration would allow one to dispense with topology altogether.
+Indeed, a Stokes formula and a mass bound on the integrand would give
+the same lower bound on every real chain with the prescribed boundary.
+Z\"ust \cite[Question~1]{Z} asked whether this stronger conclusion holds
+for real rectifiable currents in complete metric spaces. The choice of
+mass is important. Inscribed Riemannian area, introduced by Ivanov
+\cite{Iv}, agrees with Riemannian area and is the largest Finsler area
+in the sense of \cite[Lemma~2.5]{Z}. We write \(\Mir\) for the associated
+mass. Even for this choice the answer is negative.
+
+\begin{mainthm}\label{thm:main}
+There is an isometric embedding \(j:\Gamma\to V=C(\Gamma,\R)\),
+with the uniform norm on \(V\), and a finite rational Lipschitz two-chain
+\(T\) in \(V\) such that
+\[
+             \partial T=j_\#\curr{\Gamma},
+             \qquad \Mir(T)<2\pi .
+\]
+The support can be required to lie in any prescribed neighborhood
+of the isometric profile hemisphere with boundary \(j(\Gamma)\).
+\end{mainthm}
+
+Here and throughout, chains are understood as currents. In particular
+\(T\in\cR_2(V)\) is a finite rational linear combination of Lipschitz
+images of oriented planar domains. Clearing denominators gives an
+integral current with boundary \(N j_\#\curr{\Gamma}\) for some
+\(N\ge 1\). The normalization by \(N\) is essential to the argument.
+
+There is a local form of the result. Identify the hemisphere with its
+copy in the injective hull \(E(\Gamma)\) and write \(H_0=\curr{\Hem}\).
+As in \cite[Theorem~1.2]{Z}, put
+\[
+             h(A,B)=\sup_{x\in A}\dist(x,B).
+\]
+For currents with the same boundary as \(H_0\) and agreeing with
+\(H_0\) in a fixed rim collar, Z\"ust proved the lower bound
+\(2\pi-C h(\spt T,\Hem)^\xi\) for each \(1<\xi<2\).
+His proof uses an exact two-form whose comass is stationary on the
+open hemisphere. The following result shows how close such a bound
+can come to a calibration.
+
+\begin{maincor}\label{cor:local}
+There are \(r_e<1\) and \(c>0\) such that for every sufficiently small
+\(\eps>0\) there is a rational rectifiable current
+\(T_\eps\in\cR_2(E(\Gamma))\) with
+\[
+\begin{aligned}
+ \partial T_\eps&=\partial H_0,
+ & T_\eps\restr A_e&=H_0\restr A_e,\\
+ h(\spt T_\eps,\Hem)&=O(\eps),
+ & \Mir(T_\eps)&\le 2\pi-c\eps^2 .
+\end{aligned}
+\]
+Here \(A_e=\{r\ge r_e\}\) in the stereographic coordinates of
+Section~\ref{sec:profiles}. In particular, in Z\"ust's estimate one
+cannot take \(C=0\) or replace the error by \(o(h^2)\). The endpoint
+bound with error \(Ch^2\) remains undecided by this argument.
+\end{maincor}
+
+\begin{maincor}\label{cor:linear}
+No linear functional on rational Lipschitz two-chains that depends
+only on the boundary and is bounded in absolute value by \(\Mir\)
+can take the value \(2\pi\) on \(H_0\), even locally about the
+hemisphere. Moreover, for some integer \(N\) and every integer
+\(m\ge N\), including odd \(m\), an integral filling of
+\(m j_\#\curr{\Gamma}\) has mass strictly below \(2\pi m\).
+\end{maincor}
+
+These statements concern different competitors from the single
+Riemannian surface in Gromov's conjecture. They are also compatible
+with lower bounds obtained by calibration after projection to finitely
+many distance coordinates. For example, Z\"ust
+\cite[Corollary~4.5]{Zpoly} obtains \(11\pi^2/20\) for the
+Ambrosio--Kirchheim mass of metric fillings. The obstruction here
+concerns the sharp value \(2\pi\).
+
+\paragraph{How the saving arises.}
+At each point of the hemisphere we perturb its distance profile by
+a small complex parameter \(z\). In the region where \(|z|=\eps\),
+the preferred angular derivative of its phase \(\alpha\) is
+\[
+                d\alpha=\frac{2r^2}{1+r^2}\,d\chi .
+\]
+The exterior derivative of the right side is the spherical area form.
+Thus individual graphs cannot realize the preferred planes, even
+locally. On an annulus, however, a constant rational slope \(m/N\)
+can be realized by \(N\) graphs permuted after one turn. Giving each
+graph weight \(1/N\) allows the slope to change by \(1/N\) across
+a circle at the cost of one disk of weight \(1/N\), up to joining
+strips whose total mass tends to zero.
+
+In units of \(2\pi\eps^2\), the limiting gain on the graphs is \(4\).
+A circular bound on the derivatives along the disks gives exactly
+\(4\) for their cost. The decisive observation is that in one direction
+the disk can be stretched inside the unit ball of its induced norm.
+The resulting upper bound for the cost is \(6\sqrt{13}-18<4\).
+There is a second difficulty at the boundary. Taking a supremum over
+the profile coordinates too early gives a large error when \(z\) is
+cut off. We first transport this error along the great circles of the
+unperturbed profiles. Its remaining contribution is then controlled
+by a logarithmic cutoff. Sections~\ref{sec:planes}--\ref{sec:vertical}
+give the two estimates, Section~\ref{sec:chains} realizes them by finite
+chains, and Section~\ref{sec:cutoff} proves the strict inequality.
+
+\section{Profile coordinates and inscribed Riemannian mass}\label{sec:profiles}
+
+Use stereographic coordinates \(w=re^{i\chi}\) on the closed unit disk
+\(\overline{\D}\subset\C\). The spherical point is
+\((2\re w,2\im w,1-r^2)/(1+r^2)\). Write
+\[
+ ds_0=2|\xi|,\quad \xi=\frac{dw}{1+r^2},\qquad
+ dA_0=\mu(r)\dd r\dd\chi,\quad \mu(r)=\frac{4r}{(1+r^2)^2},
+ \qquad Z=\frac{1-r^2}{1+r^2}.
+\]
+Thus \(Z\) is the height and \(dZ=-\mu(r)\dd r\).
+For a label \(\zeta=e^{ia}\in\Gamma\), put \(\eta=\zeta^2\) and
+\[
+             f_a(w)=\arcsin\frac{2\re(\zeta w)}{1+|w|^2},
+             \qquad \iota(w)=(f_a(w))_a .
+\]
+This coordinate is \(\pi/2\) minus spherical distance to the equatorial
+point \(e^{-ia}\). Hence \(\iota\) is \(1\)-Lipschitz into \(V\).
+For any two distinct interior points, extend their minimizing great-circle
+arc in one direction to the equator. Both points lie on the same
+minimizing semicircle from that endpoint, so its coordinate realizes
+their distance. Continuity gives the assertion on the closed hemisphere.
+In particular \(j=\iota|_\Gamma\) is an isometry, oriented by increasing
+\(\chi\), and \(H_0=\iota_\#\curr{\overline{\D}}\) has mass \(2\pi\).
+
+For later use, in these coordinates the injective hull is
+\[
+ E(\Gamma)=\{u\in V:\Lip(u)\le 1,\ u(a+\pi)=-u(a)\}.
+\]
+This is the distance-function model of Isbell and Dress
+\cite{Isbell,Dress}, with the change of coordinates
+\(d(a)\mapsto\pi/2-d(-a)\). See \cite[Proposition~2.7 and Lemma~2.9]{Z}
+for the circle and its isometric hemisphere. In particular
+\(\iota(\overline{\D})\subset E(\Gamma)\). We will use an explicit
+retraction in Section~\ref{sec:consequences}.
+
+\paragraph{The perturbation.}
+For \(z\in\C\) put
+\begin{equation}\label{eq:map}
+ h=\eta-\bar w^2,\qquad H=zh,\qquad
+ F=\frac{w+H}{1-\bar w H},\qquad \Pp(w,z)_a=f_a(F).
+\end{equation}
+The point \(F\) depends on the label. For \(z=0\) the map is \(\iota\).
+We use nonzero \(z\) only on a fixed compact subdisk \(|w|\le r_e<1\).
+There, for all sufficiently small \(|z|\), the denominators stay
+nonzero and \(F\) stays in the open disk, uniformly in \(a\). The
+perturbed profile will be
+\(\Phi(w,z)=\Pp(w,z)+\eps^2 q(w)\), with \(q\) independent of \(z\).
+
+\paragraph{The area comparison.}
+We use metric currents as in Ambrosio and Kirchheim \cite{AK} and
+the Finsler mass conventions of \cite[\S2.1, Lemmas~2.5 and~2.6]{Z}.
+For a norm \(\sigma\) on \(\R^2\), let \(\mathcal E_\sigma\) be a
+maximum-area ellipse in its unit ball. The inscribed Riemannian
+Jacobian is
+\[
+        \Jir(\sigma)=\frac{\pi}{\mathcal L^2(\mathcal E_\sigma)} .
+\]
+It is zero for a degenerate seminorm. On \(\{|w|\le r_e\}\), the
+coordinate maps \((x,a)\mapsto\Phi(x)_a\) on each parametrized piece
+below are jointly \(C^1\), using Cartesian coordinates at the pole
+and splitting the joining strips at their seams. This follows from
+\eqref{eq:map} and the endpoint regularity in Section~\ref{sec:transport}.
+Compactness of the label circle makes the first-order remainder uniform
+in \(a\). Thus the maps are Fr\'echet \(C^1\) into \(V\), with
+\[
+        \md(\Phi)_x(v)=\|d\Phi_x(v)\|_\infty
+                          =\sup_a |d(\Phi_a)_x(v)|.
+\]
+If a Riemannian norm \(e(v)=\sqrt{v^{\mathsf T} A v}\) on the parameter
+plane satisfies \(\|d\Phi_a\|_{e,*}\le 1\) for every \(a\), its unit
+ellipse lies in the induced unit ball. Consequently
+\(\Jir(\md(\Phi)_x)\le\sqrt{\det A}\).
+
+Integration bounds the mass of the pushforward. This bound adds with
+absolute coefficients even when pieces overlap, since the absolute
+multiplicity after summation is at most the sum of absolute
+multiplicities. For the tangent-plane density formula of
+\cite[Lemma~2.6]{Z} one can embed \(V\) isometrically in
+\(\ell^\infty=(\ell^1)^*\) by evaluation on a countable dense set.
+Mass is invariant under isometries and decreases under \(1\)-Lipschitz
+pushforward by \cite[Lemma~2.5(5)]{Z}. On the untouched rim collar
+we use the isometry \(\iota\) directly.
+
+\section{A family of tangent planes}\label{sec:planes}
+
+Let \(k:[0,1]\to[0,1]\) be \(C^2\), nonincreasing, equal to one near
+zero and zero from \(r_e<1\) onwards. Section~\ref{sec:cutoff} specifies
+the cutoff. Where \(k>0\), prescribe
+\[
+ z=\eps k(r)u,\qquad u=e^{i\alpha},\qquad
+ d\alpha=\omega(r)\,d\chi,\qquad
+ \omega=f+g\frac{k'}{k},
+\]
+where
+\begin{equation}\label{eq:slope}
+ f(r)=\frac{2r^2}{1+r^2},\qquad
+ g(r)=\frac{r(1-r^2)}{1+r^2},\qquad f'(r)=\mu(r).
+\end{equation}
+These equations select a plane in the variables \(r,\chi,\alpha\).
+The term \(f\) will cancel the first-order change due to the denominator
+in \eqref{eq:map}. The term involving \(g\) puts the remaining
+first-order error perpendicular to the unperturbed row. At \(k=0\)
+use \(z=0\). Only \(k\omega\) occurs in the derivatives of the profile.
+
+\subsection*{The exact differential}
+
+At a point of argument \(\chi_0\), make the fixed change
+\[
+ (w,\zeta,z)\longmapsto
+ (e^{-i\chi_0}w,e^{i\chi_0}\zeta,e^{-3i\chi_0}z).
+\]
+It multiplies \(h\) by \(e^{2i\chi_0}\) and \(F\) by \(e^{-i\chi_0}\),
+so the value of \(\Pp_a\) is unchanged. In the resulting frame \(w=r\)
+and \(u\) denotes the rotated phase. Since \(\chi_0\) is fixed while
+differentiating, the angular slope is still \(\omega\). Put
+\[
+\begin{aligned}
+ T_0&=1-r^4, & c&=2r(1+r^2),\\
+ \theta&=\zeta\frac{\overline{1-\eta r^2}}{|1-\eta r^2|},
+ &s&=\theta^2,\\
+ Q&=1-\frac{2r(1+s)}{1-r^2}H-sH^2,
+ &\Theta&=\theta\frac{\bar Q}{|Q|}.
+\end{aligned}
+\]
+The identities
+\begin{equation}\label{eq:frame}
+ s=\frac{\eta-r^2}{1-\eta r^2},\qquad h=\frac{T_0 s}{1+r^2s},\qquad
+ \left|\frac{r(1+s)}{1-r^2}h\right|\le 2,\qquad T_0\le 2|h|
+\end{equation}
+follow by substitution and the inequality
+\(|1+s|/|1+r^2s|\le 2/(1+r^2)\) for \(|s|=1\).
+Define the real-linear map
+\[
+                  L\xi=\xi-\eps B u\bar\xi,\qquad
+                  B=ck-T_0k'.
+\]
+
+\begin{lemma}\label{lem:differential}
+On the prescribed planes the coordinate differential satisfies
+\begin{equation}\label{eq:diff}
+ \frac{d\Pp_a}{2}
+  =\frac{\re\{\Theta[
+    L\xi+\eps k'u h(\xi-\bar s\bar\xi)+H^2\bar\xi]\}}{1+|H|^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Differentiating the arcsine in \(f_a(F)\) gives
+\[
+ \frac{df_a(F)}{2}
+ =\re\left\{
+ \zeta\,\frac{\overline{1-\eta F^2}}{|1-\eta F^2|}
+              \frac{dF}{1+|F|^2}\right\}.
+\]
+Indeed, \((1+|F|^2)^2-4\re(\zeta F)^2=|1-\eta F^2|^2\).
+Expanding the numerator of \(1-\eta F^2\) and using the quotient rule
+in \eqref{eq:map} yield
+\[
+\begin{aligned}
+ 1-\eta F^2&=(1-\eta r^2)\frac{Q}{(1-rH)^2},\\
+ \frac{dF}{1+|F|^2}
+ &=\frac{\overline{1-rH}}{1-rH}\,
+   \frac{\xi+dH-r(\xi-\bar\xi)H+H^2\bar\xi}{1+|H|^2}.
+\end{aligned}
+\]
+The phases contributed by \(1-rH\) cancel. In the fixed frame
+\(dw=dr+ir\,d\chi\) at the point under consideration. Thus
+\eqref{eq:slope} gives
+\[
+ dz=r(\xi-\bar\xi)z+\eps k'u(\xi+r^2\bar\xi),
+ \qquad dH=h\,dz-cz\bar\xi .
+\]
+The first term in \(dz\) cancels the term \(-r(\xi-\bar\xi)H\).
+Collecting the coefficients of \(\bar\xi\) and using
+\(r^2h-T_0=-\bar s h\) proves \eqref{eq:diff}.
+\end{proof}
+
+\subsection*{The quadratic error}
+
+Let \(E_a=\nabla_0 f_a\) be the unit spherical gradient on the open
+hemisphere. Choose a smooth radial function \(0\le\beta\le 1\) equal
+to one wherever \(k'\ne0\), supported away from the pole and the rim.
+Constants denoted by \(O_k(\,\cdot\,)\) may depend on these fixed cutoff
+data. They are uniform in the point, the phase and the label.
+
+\begin{lemma}\label{lem:quadratic}
+For sufficiently small positive \(\eps\), in the metric \(2|L\xi|\),
+\begin{equation}\label{eq:quad}
+ \|d\Pp_a\|_{2|L\xi|,*}^2
+ \le 1+2\eps^2 R(w,E_a)+O_k(\eps^3),\qquad
+ R(w,E_a)=100\bigl(\beta+(k')^2|h|^2\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use \(v=L\xi\) as variable in the right side of \eqref{eq:diff}.
+The factor two in the metric cancels the factor two in \(d\Pp_a\).
+Before division by \(1+|H|^2\) the leading row is
+\(v\mapsto\re(\Theta v)\), of norm one with representing vector
+\(\bar\Theta\). The term linear in \(\eps k'\) is \(\eps P_\eps\), where
+\[
+ P_\eps(v)=k'\re\{\Theta uh
+ (L^{-1}v-\bar s\,\overline{L^{-1}v})\}.
+\]
+At \(\eps=0\), the expression in parentheses vanishes for
+\(v=\bar\theta\). In particular \(P_0(\bar\theta)=0\), and
+\(\|P_0\|\le 2|k'h|\). Furthermore
+\[
+ \left|\left.\frac{d}{d\eps}\right|_{\eps=0}P_\eps(\bar\Theta)\right|
+       \le 2|k'h|(4k+|B|).
+\]
+In fact \(|\Theta'(0)|\le4k\) by \eqref{eq:frame}, and
+\((L^{-1})'(0)\) has operator norm \(|B|\). Differentiating the
+prefactor \(\Theta\) in \(P_\eps\) gives zero at \(\bar\theta\).
+
+In the squared norm, the term \(H^2\bar\xi\) and the denominator
+together contribute
+\[
+      2k^2\bigl(\re(su^2h^2)-|h|^2\bigr)
+           =-4k^2\bigl(\im(\theta u h)\bigr)^2\le 0
+\]
+to the coefficient of \(\eps^2\). The remaining contribution is at
+most \(4|k'h|^2+4|k'h|(4k+|B|)\). Set \(X=|k'h|\). By
+\eqref{eq:frame}, \(|B|\le4k+2X\), so this last bound is at most
+\[
+        12X^2+32kX\le 28X^2+16\beta\le 2R(w,E_a).
+\]
+Here the middle inequality is immediate when \(k'=0\), and otherwise
+uses \(k\le1\) and \(\beta=1\). In \eqref{eq:diff} all derivatives
+in \(\eps\) needed for Taylor's formula are bounded on the compact
+subdisk for small \(\eps\). In particular the quotient \(k'/k\) has
+disappeared. Outside the subdisk the unperturbed bound applies.
+\end{proof}
+
+\section{Transport along great circles}\label{sec:transport}
+
+We have kept the factor \(|h|^2\) in \eqref{eq:quad} for its directional
+dependence. It separates into a radial factor and a first integral of
+the flow of \(E_a\). This permits a single correction of each coordinate
+that works for every phase.
+
+Set
+\[
+                 t_a=dZ(E_a),\qquad U_a^2=Z^2+t_a^2 .
+\]
+At \(w=r\), \(E_a\) has \(\xi=\bar\theta/2\), whence
+\[
+ t_a=-\frac{2r}{1+r^2}\re\theta,\qquad
+ U_a^2=Z^2+(1-Z^2)(\re\theta)^2
+      =\frac{|1+r^2s|^2}{(1+r^2)^2}.
+\]
+It follows from \eqref{eq:frame} that
+\begin{equation}\label{eq:first-integral}
+                        |h|^2=\frac{(1-r^2)^2}{U_a^2}.
+\end{equation}
+The gradient curves of \(f_a\) are unit-speed great circles directed
+towards \(e^{-ia}\). Along them the height has second derivative
+\(-Z\). Thus
+\[
+          E_a Z=t_a,\qquad E_a t_a=-Z,\qquad E_a U_a^2=0 .
+\]
+
+Regard radial functions also as functions of \(Z\), keeping
+\(k'=dk/dr\). Define
+\[
+\begin{aligned}
+ p(Z)&=100(k')^2(1-r^2)^2, &
+ G(Z)&=\frac1Z\int_0^Z\frac{p(v)}v\dd v,\\
+ q_a(w)&=G(Z)\frac{t_a}{U_a^2},&
+ b_0(Z)&=G'(Z)+100\beta(Z).
+\end{aligned}
+\]
+Set \(G\) and \(q_a\) equal to zero on the outer collar. The choice
+of \(G\) is obtained by solving \(Z^2G'+ZG=p\) with zero data there.
+Indeed, using the first integral,
+\begin{equation}\label{eq:transport}
+ dq_a(E_a)=\frac{G't_a^2-GZ}{U_a^2}
+          =G'-\frac{p}{U_a^2}=b_0-R(w,E_a).
+\end{equation}
+The directional error has been replaced by a radial derivative and
+the bounded cutoff term. The possibly large positive and negative
+parts of \(G'\) will enter the area estimate through \(G(1)\) alone.
+
+\paragraph{Regularity at the endpoints.}
+The support of \(G(Z(r))\) is contained in \(\{r\le r_e\}\), where
+\(U_a^2\ge Z(r_e)^2>0\). Since \(p\) is \(C^1\) and vanishes on the
+collar, \(G\) and \(q_a\) extend \(C^2\) across its inner edge. Near
+the north pole \(p=0\) and \(G(Z)=G(1)/Z\). Projecting the equatorial
+unit vector onto the sphere's tangent plane gives
+\(t_a=-Z\tan f_a\). Thus \(t_a\) is smooth there, with
+\(t_a=-f_a+O(r^3)\), and \(U_a^2(0)=1\). In particular \(q_a\)
+is smooth at the pole and
+\[
+ q_a(w)=-G(1) f_a(w)+O(r^3),\qquad
+ dq_a(E_a)|_{w=0}=-G(1)=b_0(1)<0 .
+\]
+All these regularity statements hold jointly with the label.
+
+\begin{prop}\label{prop:sheets}
+The row norms of \(\Phi=\Pp+\eps^2 q\) on the prescribed planes
+are at most one for the metric
+\begin{equation}\label{eq:metric}
+            2\bigl(1+\eps^2 b_0+C_k\eps^3\bigr)|L\xi|
+\end{equation}
+with a fixed \(C_k>0\) and all sufficiently small \(\eps>0\).
+The area of this metric over the base, divided by \(2\pi\), is
+\begin{equation}\label{eq:area}
+ 1+\eps^2\left(2\int_0^1 b_0(Z)\dd Z
+                   -\int_0^1\mu(r)B^2\dd r\right)+O_k(\eps^3).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+In the squared dual norm for \(2|L\xi|\), the cross term contributed
+by \(\eps^2dq_a\) is \(2\eps^2dq_a(E_a)+O_k(\eps^3)\).
+Indeed at \(\eps=0\) the metric is \(ds_0\) and the original row is
+\(df_a\). The estimate follows from \eqref{eq:quad} and
+\eqref{eq:transport} upon taking the square root and increasing \(C_k\).
+The scalar in \eqref{eq:metric} is positive for small \(\eps\), even
+where \(b_0<0\). The real determinant of \(L\) is \(1-\eps^2B^2>0\).
+Hence the area factor relative to \(dA_0\) is
+\[
+           (1+\eps^2 b_0+C_k\eps^3)^2(1-\eps^2B^2).
+\]
+It is independent of the phase. Integrating and using \(dZ=-\mu\dd r\)
+gives \eqref{eq:area}.
+\end{proof}
+
+\section{The cost of a vertical disk}\label{sec:vertical}
+
+At fixed \(w\), the loop of profiles with phase varying through one
+turn bounds the image under \(\Phi\) of \(\{|z|\le\eps k(r)\}\).
+We call this image, with its parametrization, a vertical disk.
+The translation \(\eps^2q(w)\) has no effect on its area.
+
+\begin{lemma}\label{lem:disk}
+The mass of a vertical disk is at most
+\begin{equation}\label{eq:disk}
+  \eps^2 k(r)^2 D_0(r)\bigl(1+O_k(\eps)\bigr),\qquad
+  D_0(r)=\frac{4\pi(1+r^2)^2}{\sqrt{1+4r^2/9}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the fixed rotated frame of Section~\ref{sec:planes},
+\(d_z F|_{z=0}=(1+r^2)h\,dz\). Hence the vertical differential of
+\(\Pp_a\) there is \(2\re(\theta h\,dz)\). Normalize this row by
+\(2(1+r^2)\), and write
+\[
+ V_0=\frac{\theta h}{1+r^2}
+     =\frac{(1-r^2)\theta^3}{1+r^2\theta^2},\qquad
+ x=\re\theta,\qquad D=|1+r^2\theta^2|^2 .
+\]
+Since \(D=(1-r^2)^2+4r^2x^2\), we have
+\[
+ 1-|V_0|^2=\frac{4r^2x^2}{D},\qquad
+ \re V_0=\frac{(1-r^2)x(4x^2-3+r^2)}{D}.
+\]
+The loss in the squared norm therefore controls the square of the
+real component. Indeed, \(|4x^2-3+r^2|\le 3\) and
+\(D\ge(1-r^2)^2\) give
+\[
+              |V_0|^2+\frac{4r^2}{9}(\re V_0)^2\le1 .
+\]
+This is precisely the dual unit-ball condition for the original
+rows with respect to
+\[
+        2(1+r^2)
+        \sqrt{\frac{(d\re z)^2}{1+4r^2/9}+(d\im z)^2}.
+\]
+Its unit ellipse is admissible in the definition of \(\Jir\).
+There is no need to identify the maximizing ellipse. By smoothness on
+the compact region of use, multiplication of this metric by
+\(1+C_k\eps\) suffices throughout the disk. Its area density before
+multiplication is \(4(1+r^2)^2/\sqrt{1+4r^2/9}\). The change of frame
+rotates the parameter disk and preserves its Euclidean area
+\(\pi\eps^2 k(r)^2\), which proves the claim.
+\end{proof}
+
+\section{Finite rational chains}\label{sec:chains}
+
+The area in \eqref{eq:area} was computed for a field of planes.
+To turn it into a bound for fillings we must account for every change
+of slope. Fix the cutoff of Section~\ref{sec:cutoff} and let
+\[
+ \mathcal U_\eps=
+   \bigl\{\Phi(w,z): |w|\le 1,\ |z|\le\eps k(|w|)\bigr\}.
+\]
+Write \(A_\eps\) for the infimum of \(\Mir(T)/(2\pi)\) over finite
+rational Lipschitz chains in \(\mathcal U_\eps\) with boundary
+\(j_\#\curr{\Gamma}\).
+
+\begin{prop}\label{prop:finite}
+For all sufficiently small \(\eps>0\),
+\begin{equation}\label{eq:budget}
+\begin{aligned}
+ A_\eps&\le 1+\eps^2\mathcal B(k)+O_k(\eps^3),\\
+ \mathcal B(k)&=
+  2\int_0^1 b_0(Z)\dd Z-\int_0^1\mu B^2\dd r
+            +\int_{\{k>0\}}\frac{D_0}{2\pi}k^2|\omega'|\dd r .
+\end{aligned}
+\end{equation}
+The bound holds already for the infimum over the constructions below.
+\end{prop}
+
+\begin{proof}
+The choices, in order, are
+\[
+ \underbrace{L_0}_{\text{cutoff}}
+ \ \longrightarrow\ \eps
+ \ \longrightarrow\ R_*\uparrow r_e
+ \ \longrightarrow\ \text{mesh }h\downarrow0
+ \ \longrightarrow\ N\to\infty .
+\]
+In other words, for a given tolerance one first truncates the slope
+at \(R_*\), then chooses a partition, and only then chooses a common
+denominator \(N\). In estimating the infimum we can take the last
+three limits in reverse order. We start by describing the finite
+chain for a given partition and denominator.
+
+\paragraph{Sheets.}
+Partition the radii by \(0=r_0<r_1<\cdots<r_P<r_{P+1}=1\).
+Use the slope \(m_i/N\), with \(m_i\in\mathbb Z\), on
+\([r_{i-1},r_i]\), and take \(m_1=0\).
+On this annulus use \(N\) sheets
+\[
+ (r,\chi)\longmapsto
+ \Phi\left(re^{i\chi},\eps k(r)e^{i\alpha}\right),\qquad
+ \alpha=\frac{2\pi\ell+m_i\chi}{N},\qquad
+ 0\le\chi\le2\pi,\quad \ell\in\{0,\ldots,N-1\}.
+\]
+Give each sheet weight \(1/N\) and orientation \(dr\wedge d\chi\).
+The permutation \(\ell\mapsto\ell+m_i\bmod N\) cancels the radial
+edges at the angular seam. On the central disk each phase is constant,
+so the map extends across the center. At the rim all sheets give
+\(j(e^{i\chi})\) and the weights add to one.
+
+\paragraph{Changing slopes.}
+At \(r_i\), let \(m=m_i,\ n=m_{i+1}\) and \(d=m-n\).
+In the torus with coordinates \((\chi,\alpha)\) the incoming curves
+have positive angular orientation and the outgoing curves negative
+angular orientation. Set \(v=\chi/(2\pi)\). Pair the incoming index
+\(\ell\) with the outgoing index \(\ell+\nu(v)\bmod N\), where
+\(\nu(v)\) is the nearest integer to \(dv\). Between successive
+half-integer crossings use the lifted phases
+\[
+     A_\ell(v)=\frac{2\pi}{N}(\ell+mv),\qquad
+     B_\ell(v)=\frac{2\pi}{N}(\ell+\nu(v)+nv).
+\]
+Use one-sided values at the ends of each interval. Join these phases by
+the strip
+\[
+  (s,v)\longmapsto
+       \bigl(2\pi v,(1-s)A_\ell(v)+sB_\ell(v)\bigr),\qquad 0\le s\le1 ,
+\]
+oriented by \(ds\wedge dv\) and weighted by \(1/N\). Its edges at
+\(s=0,1\) cancel the incoming and outgoing arcs, respectively, after
+summation over \(\ell\). The width is at most \(\pi/N\) and is zero
+at \(v=0,1\), since \(\nu(0)=0\) and \(\nu(1)=d\).
+
+At a jump \(v_0\) the interval from the left strip enters with negative
+sign and that from the right strip with positive sign. Their common
+initial phase cancels, leaving the oriented interval
+\[
+   [B_\ell(v_0^-),B_\ell(v_0^+)],\qquad
+   B_\ell(v_0^+)-B_\ell(v_0^-)=\frac{2\pi}{N}\operatorname{sgn}(d).
+\]
+As \(\ell\) varies these intervals give exactly one vertical circle
+with sign \(\operatorname{sgn}(d)\), before weighting. For instance,
+a unit change of the numerator moves every endpoint to its neighbor
+at the single jump \(v_0=1/2\). In general there are \(|d|\) jumps,
+and there are none for \(d=0\). Compose the strips with the profile
+map on the torus at \(r_i\). At every jump insert the vertical disk
+of Lemma~\ref{lem:disk} with coefficient
+\(-\operatorname{sgn}(d)/N\) relative to the complex orientation.
+This cancels the residual circle exactly as a current. All patches
+are Lipschitz and finite in number.
+
+\paragraph{Cost at fixed partition.}
+Let \(L_i\) be a Lipschitz constant of the map
+\[
+      (\chi,\alpha)\longmapsto
+      \Phi(r_ie^{i\chi},\eps k(r_i)e^{i\alpha})
+\]
+on the flat phase torus. It is independent of both slopes and \(N\).
+The absolute Jacobian of the strip into this torus is
+\(2\pi|B_\ell-A_\ell|\), regardless of shear. Equivalently one may
+split where the width changes sign and measure the regions between
+the graphs. Thus the total strip mass is at most
+\[
+             \frac{2\pi^2}{N}\sum_{i=1}^{P}L_i^2
+                     \ \longrightarrow\ 0\qquad (P\text{ fixed}).
+\]
+By the count of jumps the total mass of the disks is at most
+\begin{equation}\label{eq:sum}
+ \eps^2(1+O_k(\eps))
+ \sum_{i=1}^{P}k(r_i)^2D_0(r_i)
+                \left|\frac{m_i-m_{i+1}}{N}\right| .
+\end{equation}
+Where \(k=0\) both kinds of additions have zero mass.
+
+\paragraph{Approximation of the planes.}
+We compare the derivative of a sheet of slope \(\lambda\) with the
+prescribed derivative at the \emph{same} point and phase. They differ
+only in the angular direction, by
+\((\lambda-\omega)\partial_\alpha\Phi\).
+Since \(\|\partial_\alpha\Phi\|_\infty\le C_k\eps k\), the difference
+in operator norm relative to \(ds_0\) is bounded for \(0<r<r_e\) by
+\[
+                  C_k\eps\,\frac{k(r)}{r}|\lambda-\omega(r)|.
+\]
+A uniformly small error in this norm is absorbed by multiplying
+\eqref{eq:metric} by a factor tending to one. Indeed that metric is
+uniformly equivalent to \(ds_0\), and its area factor is independent
+of the phase. No convergence of the phases themselves is required.
+
+First replace \(\omega\) on \([R_*,r_e)\) by \(\omega(R_*)\) and
+continue this constant to \(1\). In the cutoff below, \(k\) vanishes
+to order three at its first zero \(r_e\), and
+\(|\omega|=O_k(1+(r_e-r)^{-1})\) near \(r_e\). In particular
+\(k\omega\to0\). Monotonicity of \(k\) gives
+\[
+ \sup_{R_*<r<r_e} k(r)|\omega(r)-\omega(R_*)|
+ \le \sup_{R_*<r<r_e}|k(r)\omega(r)|+|k(R_*)\omega(R_*)|\to0 .
+\]
+This region stays away from zero.
+
+For fixed \(R_*\) take \(r_P=R_*\), and use left-endpoint slopes on
+\([0,R_*]\) with mesh \(h\), followed by the constant \(\omega(R_*)\).
+The error of the step approximation divided by \(r\) tends to zero
+uniformly on \(0<r\le R_*\). Near the center \(\omega=f\) and
+\(|f'(s)|\le4s\), so even on the first interval the quotient is at
+most \(4h\). Away from zero use uniform continuity. Finally round the
+step slopes to multiples of \(1/N\), leaving the innermost slope zero.
+At fixed partition the additional quotient error on the other annuli
+is at most \(1/(2Nr_1)\).
+
+After \(N\to\infty\) the sum in \eqref{eq:sum}, without its prefactor,
+is bounded by
+\[
+   \sum_{i=1}^P k(r_i)^2D_0(r_i)
+                     \int_{r_{i-1}}^{r_i}|\omega'(r)|\dd r .
+\]
+As \(h\downarrow0\) this upper bound tends to
+\(\int_0^{R_*} k^2D_0|\omega'|\dd r\) by continuity of the weight.
+The integral remains finite as \(R_*\uparrow r_e\) by
+Section~\ref{sec:cutoff}. Combining with \eqref{eq:area} gives
+\eqref{eq:budget}. Each limit bounds an infimum over finite chains
+with the exact boundary.
+\end{proof}
+
+\section{The cutoff and the strict saving}\label{sec:cutoff}
+
+The two costs that must be small are a weighted Dirichlet integral
+of \(k\) and a variation integral involving \(gk'\). Both are small
+if the transition occupies a long interval in the logarithm of the
+distance to the rim. Set
+\[
+ L_0>4,\qquad \delta=L_0^{-1},\qquad
+ \gamma=\delta e^{-L_0},\qquad y=1-r .
+\]
+Define
+\[
+ k(r)=K\left(\frac{\log(y/\gamma)}{L_0}\right),\qquad
+ K(v)=
+ \begin{cases}
+ 0 & v\le0,\\
+ 10v^3-15v^4+6v^5 & 0<v<1,\\
+ 1 & v\ge1.
+ \end{cases}
+\]
+Extend \(k\) by zero at \(r=1\). The cutoff is \(C^2\), equals one on
+\([0,1-\delta]\), and vanishes to order three at \(r_e=1-\gamma\).
+Indeed \(v=\log(y/\gamma)/L_0\) has nonzero derivative there and
+\(K(v)\sim10v^3\) as \(v\downarrow0\). This also gives the bound on
+\(k'/k\) used in Section~\ref{sec:chains}. Choose a smooth
+\(0\le\beta\le1\) equal to one on \(\gamma\le y\le\delta\) and zero
+outside \(\gamma/2<y<2\delta\).
+
+\begin{lemma}\label{lem:budget}
+The coefficient in \eqref{eq:budget} satisfies
+\[
+                \mathcal B(k)\le 6\sqrt{13}-22+\frac{4592}{L_0}.
+\]
+\end{lemma}
+
+\begin{proof}
+On \(0<v<1\), \(K'=30v^2(1-v)^2\) and
+\(K''=60v(1-v)(1-2v)\). In particular \(0\le K'\le2\),
+\(|K''|\le60\). On the transition \(|k'|\le2/(L_0 y)\), so
+\[
+ \int_0^1 y(k')^2\dd r
+     \le\frac4{L_0^2}\int_\gamma^\delta\frac{dy}{y}
+     =\frac4{L_0}.
+\]
+By the definition of \(G\) and the substitution \(Z=Z(r)\),
+\[
+ G(1)=100\int_0^1\mu(r)(1-r^4)(k')^2\dd r\le\frac{1600}{L_0},
+\]
+since \(\mu(r)(1-r^4)=4r(1-r^2)/(1+r^2)\le4y\).
+As \(Z\le2y\), the support of \(\beta\) has \(Z\)-length at most
+\(4\delta\). With \(G(0)=0\) this yields
+\[
+ 2\int_0^1 b_0\dd Z
+       \le 200\left(\frac{16}{L_0}+4\delta\right)
+       =\frac{4000}{L_0}.
+\]
+On the other hand \(B\ge ck\) because \(k'\le0\). Thus
+\[
+            \int_0^1\mu B^2\dd r\ge
+            \int_0^{1-\delta}16r^3\dd r
+               =4(1-\delta)^4\ge4-16\delta .
+\]
+
+For the disk term, differentiating \(\omega=f+gk'/k\) on \(k>0\)
+gives
+\[
+ k^2|\omega'-\mu|=|k(gk')'-g(k')^2|
+                    \le |(gk')'|+g(k')^2 .
+\]
+It is important to cancel the factor \(y\) before estimating the
+derivative of the product. Write
+\[
+ \varphi(r)=\frac{g(r)}y=\frac{r(1+r)}{1+r^2},\qquad
+ gk'=-\frac{\varphi(r)}{L_0}K'(v)
+\]
+on the transition. We have \(0\le\varphi\le1\) and
+\(|\varphi'|=|1+2r-r^2|/(1+r^2)^2\le4\).
+Outside the transition \(gk'=0\). Hence
+\[
+ \int_0^1 |(gk')'|\dd r
+ \le\frac8{L_0}+\frac{60}{L_0^2}
+                    \int_\gamma^\delta\frac{dy}{y}
+ =\frac{68}{L_0},\qquad
+ \int_0^1g(k')^2\dd r\le\frac4{L_0}.
+\]
+In particular \(\int_{\{k>0\}} k^2|\omega'-\mu|\dd r\le72/L_0\).
+Since \(D_0/(2\pi)\le8\), we obtain
+\[
+\begin{aligned}
+ \int_{\{k>0\}}\frac{D_0}{2\pi}k^2|\omega'|\dd r
+ &\le \int_0^1\frac{8r}{\sqrt{1+4r^2/9}}\dd r
+                        +\frac{8\cdot72}{L_0}\\
+ &=6\sqrt{13}-18+\frac{576}{L_0}.
+\end{aligned}
+\]
+Without the denominator from the ellipse, the integral would be
+\(\int_0^1 8r\dd r=4\). Combining the three estimates, the total
+error coefficient is \(4000+16+576=4592\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix \(L_0=10^6\). Then
+\[
+       6\sqrt{13}-22+\frac{4592}{10^6}<-0.362 ,
+\]
+as follows by squaring \(6\sqrt{13}<22-0.362-4592/10^6\).
+With this cutoff fixed, all constants in the Taylor estimates are
+finite. By Proposition~\ref{prop:finite} the normalized infimum is
+at most \(1-\eps^2/3\) for all sufficiently small positive \(\eps\).
+For each such \(\eps\) choose one of the finite chains \(S_\eps\)
+of Section~\ref{sec:chains} with
+\[
+       \partial S_\eps=j_\#\curr{\Gamma},\qquad
+       \Mir(S_\eps)\le 2\pi(1-\eps^2/4).
+\]
+This only requires approximating a strict upper bound with some
+room to spare. Smoothness of \(\Pp\) on the compact subdisk and
+boundedness of \(q\) give
+\(\|\Phi(w,z)-\iota(w)\|_\infty\le C_k\eps\) throughout
+\(\mathcal U_\eps\), including the strips and disks. Compactness of
+the hemisphere gives the neighborhood assertion.
+\end{proof}
+
+\section{Consequences}\label{sec:consequences}
+
+\begin{cor}[The fixed collar]\label{cor:hull}
+The chains of Theorem~\ref{thm:main} may be retracted to
+\(E(\Gamma)\) with
+\[
+ \partial T_\eps=j_\#\curr{\Gamma},\quad
+ T_\eps\restr A_e=H_0\restr A_e,\quad
+ h(\spt T_\eps,\Hem)=O(\eps),\quad
+ \Mir(T_\eps)\le 2\pi-\tfrac{\pi}{2}\eps^2 .
+\]
+Thus Question~1 of Z\"ust \cite{Z} has a negative answer even in
+the hull. In his Theorem~1.2 neither \(C=0\) nor an error of order
+strictly higher than two is possible in general.
+\end{cor}
+
+\begin{proof}
+For \(u\in V\) set
+\[
+  Pu(a)=\inf_{b\in\Gamma}\{u(b)+d_\Gamma(a,b)\},\qquad
+  \rho(u)(a)=\tfrac12\big(Pu(a)-Pu(a+\pi)\big).
+\]
+The first operation produces a \(1\)-Lipschitz function of \(a\)
+and fixes all such functions. The second preserves this Lipschitz
+bound and enforces antipodal oddness. Both operations are nonexpanding
+in the uniform norm. Thus \(\rho:V\to E(\Gamma)\) is a \(1\)-Lipschitz
+retraction fixing \(\Hem\) pointwise. Put \(T_\eps=\rho_\# S_\eps\).
+This preserves the boundary and rational rectifiability and gives the
+claimed mass and directed distance bounds.
+
+To verify equality of the restrictions one must also exclude new
+contributions on the collar. For \(r<r_e\), the vanishing of \(k\)
+and \(q\) at \(r_e\) and their bounded first derivatives give
+\[
+ \|\rho(\Phi(w,z))-\iota(w)\|_\infty
+ \le C_k\eps(r_e-r),\qquad |z|\le\eps k(r).
+\]
+The distance from \(\iota(w)\) to the collar equals
+\(2(\arctan r_e-\arctan r)\ge r_e-r\) by the spherical isometry.
+For small \(\eps\) no point from \(r<r_e\) can therefore map into
+\(A_e\). On \(r\ge r_e\) the sheets coincide with \(\iota\) with
+total weight one, and the auxiliary patches have zero area. This
+proves the collar assertion, with fixed spherical width
+\(\pi/2-2\arctan r_e>0\).
+
+Finally, any lower bound \(2\pi-o(h^2)\) under these hypotheses
+would give a deficit \(o(\eps^2)\), contradicting the displayed
+estimate. This proves Corollary~\ref{cor:local}, with no conclusion
+against a positive constant times \(h^2\).
+\end{proof}
+
+\begin{cor}[Calibrations and multiplicity]\label{cor:mult}
+In \(V\) or \(E(\Gamma)\), no linear calibration or Stokes inequality
+bounded in absolute value by \(\Mir\) on rational chains can certify
+the hemisphere value for \(j_\#\curr{\Gamma}\). There exist a positive
+integer \(N\) and an integral current \(I\) such that whenever
+\(m=aN+b\), \(a\ge1\), \(0\le b<N\) are integers,
+\[
+  \partial(aI+bH_0)=m j_\#\curr{\Gamma},\qquad
+  \Mir(aI+bH_0)<2\pi m .
+\]
+\end{cor}
+
+\begin{proof}
+Write \(C=j_\#\curr{\Gamma}\). A functional \(\Lambda\) as in
+Corollary~\ref{cor:linear} would give
+\[
+       2\pi=|\Lambda(H_0)|=|\Lambda(T_\eps)|
+                     \le\Mir(T_\eps)<2\pi .
+\]
+The same contradiction holds in an arbitrarily small neighborhood
+of the hemisphere. This applies in particular to the calibration
+argument of integrating a form with a Stokes formula and a unit
+comass bound, in the spirit of Harvey and Lawson \cite{HL}.
+
+Fix one such \(T_\eps\), let \(N\) be its common denominator and set
+\(I=NT_\eps\). Each patch is an integral current before weighting,
+so \(I\) is integral, \(\partial I=NC\) and \(\Mir(I)<2\pi N\).
+Linearity of the boundary and
+\(\Mir(aI+bH_0)\le a\Mir(I)+2\pi b\) prove the assertion.
+\end{proof}
+
+Euclidean division covers every \(m\ge N\), in particular every
+sufficiently large odd multiplicity. Dividing a current by its
+boundary multiplicity produces rational coefficients. It supplies
+no Riemannian surface filling the circle once. Gromov's
+multiplicity-one Riemannian filling area conjecture remains open.
+
+\paragraph{Scope of the computations.}
+The accompanying \texttt{verify.py} checks the differential at
+Gaussian-rational frames, the transport algebra, the boundary of
+sample chains and the strict comparison of constants by exact
+arithmetic. It also computes the inscribed ellipse for finite sets
+of rows. High-precision tests integrate \(G'\) and differentiate
+the original profiles at selected points. The uniform row bounds,
+the continuum ellipse estimate and the passage to finite chains are
+analytic. The proof uses no numerical approximation.
+
+\section*{Author Contributions and Use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{AK}
+L.~Ambrosio and B.~Kirchheim,
+\doi{10.1007/BF02392711}{Currents in metric spaces},
+\emph{Acta Math.} \textbf{185} (2000), no.~1, 1--80.
+
+\bibitem{BCIK}
+V.~Bangert, C.~Croke, S.~V.~Ivanov and M.~G.~Katz,
+\doi{10.1007/s00039-005-0517-8}{Filling area conjecture and ovalless
+real hyperelliptic surfaces},
+\emph{Geom. Funct. Anal.} \textbf{15} (2005), no.~3, 577--597.
+
+\bibitem{Dress}
+A.~W.~M.~Dress,
+\doi{10.1016/0001-8708(84)90029-X}{Trees, tight extensions of metric
+spaces, and the cohomological dimension of certain groups: A note on
+combinatorial properties of metric spaces},
+\emph{Adv. Math.} \textbf{53} (1984), no.~3, 321--402.
+
+\bibitem{G}
+M.~Gromov,
+\doi{10.4310/jdg/1214509283}{Filling Riemannian manifolds},
+\emph{J. Differential Geom.} \textbf{18} (1983), no.~1, 1--147.
+
+\bibitem{HL}
+R.~Harvey and H.~B.~Lawson, Jr.,
+\doi{10.1007/BF02392726}{Calibrated geometries},
+\emph{Acta Math.} \textbf{148} (1982), 47--157.
+
+\bibitem{Isbell}
+J.~R.~Isbell,
+\doi{10.1007/BF02566944}{Six theorems about injective metric spaces},
+\emph{Comment. Math. Helv.} \textbf{39} (1964), 65--76.
+
+\bibitem{Iv}
+S.~V.~Ivanov,
+\doi{10.1090/S1061-0022-09-01053-X}{Volumes and areas of Lipschitz metrics},
+\emph{St. Petersburg Math. J.} \textbf{20} (2009), no.~3, 381--405.
+
+\bibitem{IvD}
+S.~V.~Ivanov,
+\doi{10.1134/S0081543811040079}{Filling minimality of Finslerian 2-discs},
+\emph{Proc. Steklov Inst. Math.} \textbf{273} (2011), no.~1, 176--190.
+
+\bibitem{Pu}
+P.~M.~Pu,
+\doi{10.2140/pjm.1952.2.55}{Some inequalities in certain nonorientable
+Riemannian manifolds},
+\emph{Pacific J. Math.} \textbf{2} (1952), no.~1, 55--71.
+
+\bibitem{Z}
+R.~Z\"ust,
+\doi{10.1007/s00526-025-03133-z}{The Riemannian hemisphere is almost
+calibrated in the injective hull of its boundary},
+\emph{Calc. Var. Partial Differential Equations} \textbf{64} (2025),
+no.~9, Art.~297. \arxiv{2104.04498}.
+
+\bibitem{Zpoly}
+R.~Z\"ust, Examples of absolutely minimal polyhedral chains in maximum
+norm spaces, preprint (2026), \arxiv{2610.29593}.
+
+\end{thebibliography}
+\end{document}
