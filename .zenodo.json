@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-15",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "language": "eng",
   "access_right": "open",
   "license": "cc-by-4.0",
@@ -17,7 +17,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>For every n ≥ 2, the intrinsic unit sphere of dimension n − 1 bounds a finite rational Lipschitz n-chain of mass strictly below the volume of the round hemisphere. The same chain works for inscribed Riemannian, Busemann–Hausdorff, Holmes–Thompson, Gromov mass<sup>*</sup> (Ambrosio–Kirchheim) and Federer–Fleming volume. Its support can lie arbitrarily close to the hemisphere in the injective hull of the sphere.</p><p>Spherical suspension makes the normalized rational filling volume nonincreasing in dimension for the first three masses. A hexagon shows why the analogous product estimate fails for mass<sup>*</sup>. For small ε the normalized mass is at most 1 − 0.362 ε² for all five masses. For Holmes–Thompson and Busemann–Hausdorff volume, angular averaging gives an additional horizontal saving of 8 ln 2 − 4 before cutoff errors. The resulting normalized bounds are 1 − 1.540 ε² with a round disk estimate and 1 − 1.907 ε² with an ellipse estimate.</p><p>In dimension two, the fillings agree with the hemisphere on a fixed rim collar and give a uniform upper bound strictly below 2π for the filling areas of all sampled polygons. These results answer Züst’s 2025 Question 1 and October 2026 Question 1.1 negatively. In every dimension the construction rules out linear calibrations of the hemisphere and gives integral improvements at all sufficiently large multiplicities, including odd ones. The multiplicity-one Riemannian filling area conjecture remains open.</p>",
+  "description": "<p>For every n ≥ 2, the intrinsic unit sphere of dimension n − 1 bounds a finite rational Lipschitz n-chain of mass strictly below the volume of the round hemisphere. The same chain improves on the hemisphere for inscribed Riemannian, Busemann–Hausdorff and Holmes–Thompson volume, Gromov mass<sup>*</sup> (Ambrosio–Kirchheim) and ordinary Gromov mass (FF), defined intrinsically on the tangent space. Its support can lie arbitrarily close to the hemisphere in the injective hull of the sphere.</p><p>Spherical suspension makes the normalized rational filling volume nonincreasing in dimension for the first three masses. A hexagon shows why the analogous product estimate fails for mass<sup>*</sup>. For small ε the normalized mass is at most 1 − 0.362 ε² for all five masses. For Holmes–Thompson and Busemann–Hausdorff volume, angular averaging gives an additional horizontal saving of 8 ln 2 − 4 before cutoff errors. The resulting normalized bounds are 1 − 1.540 ε² with a round disk estimate and 1 − 1.907 ε² with an ellipse estimate.</p><p>In dimension two, the fillings agree with the hemisphere on a fixed rim collar and give a uniform upper bound strictly below 2π for the unrestricted filling areas of all sampled polygons. These results answer Züst’s 2025 Question 1 and October 2026 Question 1.1 negatively. In every dimension the construction rules out linear calibrations of the hemisphere and gives integral improvements at all sufficiently large multiplicities, including odd ones. The multiplicity-one Riemannian filling area conjecture remains open.</p>",
   "keywords": [
     "Gromov filling area conjecture",
     "rational filling volume",
@@ -31,7 +31,7 @@
     "Holmes-Thompson volume",
     "Ambrosio-Kirchheim mass",
     "Gromov mass*",
-    "Federer-Fleming mass",
+    "Gromov mass",
     "calibrations",
     "polygonal approximations"
   ]

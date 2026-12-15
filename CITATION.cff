@@ -10,7 +10,7 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "2.0.0"
+version: "2.1.0"
 date-released: "2026-12-15"
 doi: "10.5281/zenodo.25222874"
 repository-code: "https://github.com/zxcipo753/rational-filling-round-circle-below-hemisphere-area"
@@ -29,6 +29,6 @@ keywords:
   - Holmes-Thompson volume
   - Ambrosio-Kirchheim mass
   - Gromov mass*
-  - Federer-Fleming mass
+  - Gromov mass
   - calibrations
   - polygonal approximations
